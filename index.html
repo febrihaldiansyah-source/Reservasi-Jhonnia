@@ -63,7 +63,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--b2);box-shadow:0 0 0 
 .av{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}@media(max-width:760px){.av{grid-template-columns:1fr 1fr}}
 .av .cell{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}.av .cell b{font-size:22px;color:var(--b1)}.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}.pill.y{background:#dcfce7;color:#166534}.pill.n{background:#fef3c7;color:#92400e}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin-top:16px}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}th{background:var(--b3);text-align:left;padding:12px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+table{border-collapse:collapse;width:100%;min-width:1080px;font-size:14px}th{background:var(--b3);text-align:left;padding:12px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
 .ib{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-block}.ib.d{color:var(--bad)}
 .ahead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}.ctrl{display:flex;gap:10px;flex-wrap:wrap}.ctrl select{width:auto;min-width:250px}.ctrl .btn{padding:12px 18px}.ctrl .btn.ghost{box-shadow:none}
 .dg{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}@media(max-width:1000px){.dg{grid-template-columns:1fr}}.dg h3{margin:0 0 14px}
@@ -74,6 +74,7 @@ table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}th{back
 .dots{display:flex;gap:4px;margin:7px 0 5px}.dots i{width:10px;height:10px;border-radius:50%;background:currentColor;opacity:.22}.dots i.o{opacity:1}
 .lg{display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:600}.lg span[style]::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:7px;vertical-align:-1px;background:var(--c)}
 #adminView:fullscreen{background:var(--bg);overflow:auto}
+.mini{width:auto;padding:7px 10px;font-size:13px;border-radius:10px;font-weight:700;cursor:pointer}.mini.ok{background:#dcfce7;color:#166534;border-color:#86e0a8}.mini.no{background:#fef3c7;color:#92400e;border-color:#f3d37c}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.tools>*{flex:1;min-width:160px}
 footer{margin-top:44px;background:#1c63d6;color:#e3efff;padding:34px 0;font-size:14px}footer b{color:#fff}.adm{display:inline-block;margin-top:14px;color:#cfe3ff;font-size:11px;text-decoration:none;opacity:.6}.adm:hover{opacity:1}
 .modal{position:fixed;inset:0;background:rgba(5,15,40,.6);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px;z-index:100}.modal.on{display:grid}
@@ -167,7 +168,7 @@ footer{margin-top:44px;background:#1c63d6;color:#e3efff;padding:34px 0;font-size
 
 <div id="adminView" class="hid"><div class="wrap" style="padding-top:36px;max-width:1360px">
   <div class="ahead"><div><h2>Dashboard Admin</h2><p class="sub" style="margin:0">Pantau tempat secara langsung dan kelola reservasi.</p></div>
-    <div class="ctrl"><select id="dDate"></select><button class="btn" id="wiBtn">+ Booking On the Spot</button><button class="btn ghost" id="fsBtn">Layar Penuh</button><button class="btn ghost" id="backBtn">Keluar Admin</button></div></div>
+    <div class="ctrl"><select id="dDate"></select><button class="btn" id="wiBtn">+ Booking On the Spot</button><button class="btn ghost" id="rcBtn">Salin Rekap</button><button class="btn ghost" id="fsBtn">Layar Penuh</button><button class="btn ghost" id="backBtn">Keluar Admin</button></div></div>
   <div class="tabs" id="aTabs" style="margin-top:0"><button class="on" data-at="denah">Denah Tempat</button><button data-at="daftar">Daftar Reservasi</button></div>
   <div id="pDenah" style="margin-top:20px">
     <div class="av" id="dStats" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
@@ -178,13 +179,14 @@ footer{margin-top:44px;background:#1c63d6;color:#e3efff;padding:34px 0;font-size
         <div class="card"><div class="sec"><h3>Room</h3></div><div class="tg u" id="dRoom"></div></div>
         <div class="card"><div class="sec"><h3>Sofa Lantai 2</h3></div><div class="tg u" id="dSofa"></div></div>
         <div class="card"><div class="sec"><h3>Depan Room</h3></div><div class="tg u" id="dDepan"></div></div>
+        <div class="card"><div class="sec"><h3>Tamu Tanggal Ini</h3><small id="gSub"></small></div><div id="gList"></div></div>
       </div>
     </div>
   </div>
   <div id="pDaftar" class="hid" style="margin-top:20px">
-    <div class="av" id="aStats" style="margin-top:0"></div>
-    <div class="tools"><select id="aFilter"></select><input id="aSearch" placeholder="Cari nama / WhatsApp"><button class="btn" id="csv">Unduh Excel (.csv)</button></div>
-    <div class="tw"><table><thead><tr><th>Tanggal</th><th>Pemesan</th><th>Tamu</th><th>Area &amp; Unit</th><th>Min. DP</th><th>Status DP</th><th></th></tr></thead><tbody id="aBody"></tbody></table></div>
+    <div class="av" id="aStats" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+    <div class="tools"><select id="aFilter"></select><select id="aStatus"><option value="">Semua status</option><option value="nodp">Belum DP</option><option value="Cash">DP Cash</option><option value="QRIS">DP QRIS</option><option value="nomenu">Menu belum dipilih</option><option value="noarr">Belum datang</option></select><input id="aSearch" placeholder="Cari nama / WhatsApp"><button class="btn" id="csv">Unduh Excel (.csv)</button></div>
+    <div class="tw"><table><thead><tr><th>Tanggal</th><th>Pemesan</th><th>Tamu</th><th>Area &amp; Unit</th><th>Min. DP</th><th>Status DP</th><th>Menu</th><th>Kehadiran</th><th></th></tr></thead><tbody id="aBody"></tbody></table></div>
     <div class="hint" id="aEmpty"></div>
   </div>
 </div></div>
@@ -325,13 +327,15 @@ $("cdate").addEventListener("change",renderAvail);
 
 // ===== Admin (hanya pemilik) =====
 let pendDel=null;
-function filtered(){const fd=$("aFilter").value,q=$("aSearch").value.toLowerCase();return B.filter(b=>(fd==="ALL"||b.date===fd)&&(!q||(b.name+b.phone).toLowerCase().includes(q))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts)}
+const sumDp=a=>a.reduce((x,b)=>x+b.minDp,0);
+function stOk(b){const v=$("aStatus").value;return !v||(v==="nodp"?!b.dp:v==="nomenu"?!b.menu:v==="noarr"?!b.arrived:b.dp&&(b.dpMethod||"Cash")===v)}
+function filtered(){const fd=$("aFilter").value,q=$("aSearch").value.toLowerCase();return B.filter(b=>(fd==="ALL"||b.date===fd)&&(!q||(b.name+b.phone).toLowerCase().includes(q))&&stOk(b)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts)}
 function renderAdmin(){
  if(!isAdmin)return;const l=filtered();
  const tg=l.reduce((s,b)=>s+b.guests,0),paid=l.filter(b=>b.dp).length,dpT=l.reduce((s,b)=>s+b.minDp,0);
- $("aStats").innerHTML=[["Reservasi",l.length],["Total tamu",tg],["DP lunas",paid+" / "+l.length],["Estimasi DP",rp(dpT)]].map(r=>`<div class="cell"><small style="color:var(--mut);font-weight:600">${r[0]}</small><br><b>${r[1]}</b></div>`).join("");
+ $("aStats").innerHTML=[["Reservasi",l.length],["Total tamu",tg],["Estimasi DP",rp(dpT)],["DP masuk",rp(sumDp(l.filter(b=>b.dp)))],["DP Cash",rp(sumDp(l.filter(b=>b.dp&&(b.dpMethod||"Cash")==="Cash")))],["DP QRIS",rp(sumDp(l.filter(b=>b.dp&&b.dpMethod==="QRIS")))],["Belum DP",l.length-paid],["Menu sudah dipilih",l.filter(b=>b.menu).length+" / "+l.length],["Sudah datang",l.filter(b=>b.arrived).length+" / "+l.length]].map(r=>`<div class="cell"><small style="color:var(--mut);font-weight:600">${r[0]}</small><br><b>${r[1]}</b></div>`).join("");
  $("aEmpty").textContent=l.length?"":"Belum ada reservasi.";
- $("aBody").innerHTML=l.map(b=>`<tr><td><b>${esc(b.date.split("-").reverse().join("/"))}</b></td><td>${esc(b.name)}<br><small style="color:var(--mut)">${b.phone?"+"+esc(b.phone):"-"}</small>${b.notes?`<br><small>Catatan: ${esc(b.notes)}</small>`:""}</td><td>${b.guests}</td><td>${esc(b.area)}<br><small style="color:var(--mut)">${esc(b.place)}</small></td><td>${rp(b.minDp)}</td><td><button class="ib" data-t="${esc(b.id)}"><span class="pill ${b.dp?"y":"n"}">${b.dp?"DP Lunas":"Belum DP"}</span></button></td><td style="white-space:nowrap">${b.phone?`<a class="ib" target="_blank" rel="noopener" href="https://wa.me/${esc(b.phone)}?text=${encodeURIComponent("Halo Kak "+b.name+", kami Admin Jhonnia Resto mengonfirmasi reservasi buka puasa "+dl(b.date)+" untuk "+b.guests+" orang. Min. DP 50% "+rp(b.minDp)+". Berikut daftar menu buka puasa Ramadhan: "+MENU+" . Silakan pilih menu yang Kakak inginkan ya.")}">WA + Menu</a>`:""} <button class="ib d" data-d="${esc(b.id)}">Hapus</button></td></tr>`).join("");
+ $("aBody").innerHTML=l.map(b=>`<tr><td><b>${esc(b.date.split("-").reverse().join("/"))}</b></td><td>${esc(b.name)}<br><small style="color:var(--mut)">${b.phone?"+"+esc(b.phone):"-"}</small>${b.notes?`<br><small>Catatan: ${esc(b.notes)}</small>`:""}</td><td>${b.guests}</td><td>${esc(b.area)}<br><small style="color:var(--mut)">${esc(b.place)}</small></td><td>${rp(b.minDp)}</td><td><select class="mini ${b.dp?"ok":"no"}" data-dp="${esc(b.id)}"><option value="" ${b.dp?"":"selected"}>Belum DP</option><option value="Cash" ${b.dp&&(b.dpMethod||"Cash")==="Cash"?"selected":""}>DP Lunas · Cash</option><option value="QRIS" ${b.dp&&b.dpMethod==="QRIS"?"selected":""}>DP Lunas · QRIS</option></select></td><td><select class="mini ${b.menu?"ok":"no"}" data-mn="${esc(b.id)}"><option value="0" ${b.menu?"":"selected"}>Belum pilih menu</option><option value="1" ${b.menu?"selected":""}>Menu sudah dipilih</option></select></td><td><button class="ib" data-ar="${esc(b.id)}"><span class="pill ${b.arrived?"y":"n"}">${b.arrived?"Sudah datang":"Belum datang"}</span></button></td><td style="min-width:260px;line-height:2.3">${b.phone?`<a class="ib" target="_blank" rel="noopener" href="https://wa.me/${esc(b.phone)}?text=${encodeURIComponent("Halo Kak "+b.name+", kami Admin Jhonnia Resto mengonfirmasi reservasi buka puasa "+dl(b.date)+" untuk "+b.guests+" orang. Min. DP 50% "+rp(b.minDp)+". Berikut daftar menu buka puasa Ramadhan: "+MENU+" . Silakan pilih menu yang Kakak inginkan ya.")}">WA + Menu</a> <a class="ib" target="_blank" rel="noopener" href="https://wa.me/${esc(b.phone)}?text=${encodeURIComponent("Halo Kak "+b.name+", mengingatkan reservasi buka puasa di Jhonnia Resto pada "+dl(b.date)+" untuk "+b.guests+" orang ("+b.place+"). Status DP: "+(b.dp?"sudah ("+(b.dpMethod||"Cash")+")":"belum, mohon DP minimal "+rp(b.minDp))+". Status menu: "+(b.menu?"sudah dipilih":"belum dipilih")+". Mohon konfirmasi kehadiran ya. Terima kasih.")}">Pengingat</a>`:""} <button class="ib d" data-d="${esc(b.id)}">Hapus</button></td></tr>`).join("");
  renderDenah();
 }
 $("aBody").addEventListener("click",async e=>{
@@ -346,13 +350,13 @@ $("delYes").onclick=async()=>{
  const iso=b.date;rebuildDate(iso);
  if(db)try{await db.doc("bookings/"+b.id).delete();await pushSlot(iso)}catch(x){toast("Gagal menyinkronkan")}
  renderAdmin();renderAvail();toast("Reservasi dihapus")};
-$("aFilter").addEventListener("change",renderAdmin);$("aSearch").addEventListener("input",renderAdmin);
+$("aFilter").addEventListener("change",renderAdmin);$("aStatus").addEventListener("change",renderAdmin);$("aSearch").addEventListener("input",renderAdmin);
 $("csv").onclick=async()=>{
  const l=filtered();if(!l.length){toast("Belum ada data untuk diunduh");return}
  const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
- const rows=[["No","Tanggal","Nama","WhatsApp","Tamu","Area","Tempat","Min DP","Status DP","Catatan"]].concat(l.map((b,i)=>[i+1,b.date,b.name,"+"+b.phone,b.guests,b.area,b.place,b.minDp,b.dp?"DP Lunas":"Belum DP",b.notes||"-"]));
+ const rows=[["No","Tanggal","Nama","WhatsApp","Tamu","Area","Tempat","Min DP","Status DP","Metode DP","Menu","Kehadiran","Catatan"]].concat(l.map((b,i)=>[i+1,b.date,b.name,"+"+b.phone,b.guests,b.area,b.place,b.minDp,b.dp?"DP Lunas":"Belum DP",b.dp?(b.dpMethod||"Cash"):"-",b.menu?"Sudah dipilih":"Belum",b.arrived?"Sudah datang":"Belum datang",b.notes||"-"]));
  const data="\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n");
- try{const u=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="Reservasi_Jhonnia_Resto_Ramadhan_2027.csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}catch(e){toast("Unduhan gagal")}};
+ try{const dd=await claude.use("downloads");if(!dd){toast("Unduhan tidak tersedia di sini");return}await dd.save({filename:"Reservasi_Jhonnia_Resto_Ramadhan_2027.csv",data})}catch(e){toast("Unduhan dibatalkan")}};
 function dayState(iso){const list=B.filter(b=>b.date===iso).sort((a,b)=>a.ts-b.ts);let t=T1FRESH();const own=Array.from({length:T1},()=>[]),uo={};
  list.forEach(b=>{if(b.area===AREAS.l1.n){const r=alloc(t,b.guests);if(r){r.forEach((v,i)=>{if(v!==t[i])own[i].push(b)});t=r}}else(b.units||[]).forEach(u=>uo[u]=b)});
  return{t,own,uo,list}}
@@ -366,6 +370,8 @@ function renderDenah(){
   return`<div class="tbl ${c}"><b>Meja ${i+1}</b><div class="dots">${[0,1,2,3].map(k=>`<i class="${k<used?"o":""}"></i>`).join("")}</div><span>${f===4?"Kosong":f===0?"Terisi penuh":"Sisa "+f+" kursi"}</span>${who}</div>`}).join("");
  const card=u=>{const b=st.uo[u[0]];return`<div class="tbl ${b?"full":"free"}"><b>${esc(u[1])}</b><span>${b?"Sudah dibooking":"Kosong"}</span><small>${u[2]>1?u[2]+"–"+u[3]:"Maks "+u[3]} orang${b?" · "+b.guests+" tamu":""}</small>${b&&nm?`<small>${esc(b.name)}</small>`:""}</div>`};
  $("dRoom").innerHTML=real("room").map(card).join("");$("dSofa").innerHTML=real("sofa").map(card).join("");$("dDepan").innerHTML=real("depan").map(card).join("");
+ $("gSub").textContent=st.list.length+" reservasi";
+ $("gList").innerHTML=!st.list.length?'<div class="hint">Belum ada reservasi di tanggal ini.</div>':!nm?'<div class="hint">Nyalakan "Tampilkan nama pemesan" untuk melihat daftar tamu.</div>':st.list.map(b=>`<div class="li"><span><b style="color:var(--ink);text-align:left">${esc(b.name)}</b> · ${b.guests} orang<br><small>${esc(b.place)}</small><br><span class="pill ${b.dp?"y":"n"}">${b.dp?"DP "+esc(b.dpMethod||"Cash"):"Belum DP"}</span> <span class="pill ${b.menu?"y":"n"}">${b.menu?"Menu sudah":"Menu belum"}</span></span><button class="ib" data-ar="${esc(b.id)}">${b.arrived?"Sudah datang":"Check-in"}</button></div>`).join("");
 }
 $("dDate").addEventListener("change",renderDenah);$("showNames").addEventListener("change",renderDenah);
 document.querySelectorAll("#aTabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#aTabs button").forEach(x=>x.classList.toggle("on",x===b));$("pDenah").classList.toggle("hid",b.dataset.at!=="denah");$("pDaftar").classList.toggle("hid",b.dataset.at!=="daftar")});
@@ -391,6 +397,15 @@ $("wiSave").onclick=async()=>{
  S[iso]={t1:newT||av.t1.slice(),units:[...av.used].concat(units)};B.push(rec);saveLocal();
  if(db)try{await db.doc("bookings/"+rec.id).set(rec);await pushSlot(iso)}catch(e){toast("Gagal menyinkronkan")}
  $("wiModal").classList.remove("on");renderAdmin();renderAvail();toast("Booking on the spot tersimpan")};
+async function upd(id,patch){const b=B.find(x=>x.id===id);if(!b)return;Object.assign(b,patch);saveLocal();if(db)try{await db.doc("bookings/"+id).update(patch)}catch(e){toast("Gagal menyinkronkan")}renderAdmin()}
+$("aBody").addEventListener("change",e=>{if(!isAdmin)return;const d=e.target.closest("[data-dp]"),m=e.target.closest("[data-mn]");
+ if(d)upd(d.dataset.dp,{dp:d.value!=="",dpMethod:d.value});if(m)upd(m.dataset.mn,{menu:m.value==="1"})});
+$("adminView").addEventListener("click",e=>{const a=e.target.closest("[data-ar]");if(!a||!isAdmin)return;const b=B.find(x=>x.id===a.dataset.ar);if(b)upd(b.id,{arrived:!b.arrived})});
+$("rcBtn").onclick=()=>{const iso=$("dDate").value,st=dayState(iso),L=st.list,n=L.length,c=k=>L.filter(b=>b.dp&&(b.dpMethod||"Cash")===k).length;
+ const real=k=>AREAS[k].u.filter(u=>u[0]!=="sfab"),left=k=>real(k).filter(u=>!st.uo[u[0]]).length;
+ const txt=`Rekap ${dl(iso)}\nReservasi: ${n} (${L.reduce((a,b)=>a+b.guests,0)} tamu)\nDP lunas: ${L.filter(b=>b.dp).length}/${n} (Cash ${c("Cash")}, QRIS ${c("QRIS")})\nMenu sudah dipilih: ${L.filter(b=>b.menu).length}/${n}\nSudah datang: ${L.filter(b=>b.arrived).length}/${n}\nLantai 1: ${st.t.reduce((a,b)=>a+b,0)} kursi tersisa, ${st.t.filter(x=>x===4).length} meja kosong utuh\nRoom tersedia ${left("room")}/7, Sofa Lantai 2 ${left("sofa")}/2, Depan Room ${left("depan")}/4`;
+ const ta=document.createElement("textarea");ta.value=txt;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(x){}ta.remove();
+ if(!ok&&navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast("Rekap disalin"),()=>toast("Gagal menyalin"));else toast(ok?"Rekap disalin, tinggal tempel di WhatsApp":"Gagal menyalin")};
 function show(admin){$("publicView").classList.toggle("hid",admin);$("adminView").classList.toggle("hid",!admin);window.scrollTo(0,0);if(admin)renderAdmin()}
 $("backBtn").onclick=()=>{isAdmin=false;show(false)};
 const PINH="1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c";let fails=0,lock=0;
@@ -413,7 +428,7 @@ $("date").innerHTML=opts;$("cdate").innerHTML=opts;$("aFilter").innerHTML='<opti
 loadLocal();renderAreas();renderAvail();
 
 (async()=>{
- try{db=(typeof claude!=="undefined")?await claude.use("db"):null}catch(e){db=null}
+ try{db=await claude.use("db")}catch(e){db=null}
  if(!db)return;
  db.collection("slots").onSnapshot(s=>{const m={};s.docs.forEach(d=>{const x=d.data()||{};m[d.id]={t1:Array.isArray(x.t1)&&x.t1.length===T1?x.t1:null,units:x.units||[]}});S=m;renderAvail();renderAdmin()},()=>{});
  if(isAdmin)startAdminSync();
