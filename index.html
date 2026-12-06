@@ -94,7 +94,7 @@ footer{margin-top:44px;background:#1c63d6;color:#e3efff;padding:34px 0;font-size
     <div class="stat"><b>30 Hari</b><span>Buka puasa Ramadhan</span></div>
     <div class="stat"><b>23 Meja</b><span>Lantai 1 · 92 kursi</span></div>
     <div class="stat"><b>Rp20rb</b><span>DP minimal per orang</span></div>
-    <div class="stat"><b>15 Unit</b><span>Room, sofa &amp; depan room</span></div>
+    <div class="stat"><b>13 Unit</b><span>Room, sofa &amp; depan room</span></div>
   </div>
 
   <div class="tabs" id="tabs"><button class="on" data-tab="booking">Reservasi</button><button data-tab="cek">Cek Ketersediaan</button><button data-tab="aturan">Informasi Reservasi</button></div>
@@ -184,10 +184,10 @@ footer{margin-top:44px;background:#1c63d6;color:#e3efff;padding:34px 0;font-size
 (function(){
 const WA="6282269273541",DPP=20000,T1=23,SPT=4,MENU="https://drive.google.com/drive/folders/1A8fq9phZ-JFwiFtM5BoV0NM9zsIH1QY4";
 const AREAS={
- l1:{n:"Meja Lantai 1",d:"23 meja · 92 kursi. Posisi meja diatur tim kami saat hari-H."},
- room:{n:"Room",d:"Room 1 sampai Room Super VIP.",u:[["r1","Room 1",12],["r2","Room 2",10],["r3","Room 3",10],["r4","Room 4",8],["r5","Room 5",8],["r6","Room 6",6],["rsv","Room Super VIP",30]]},
- sofa:{n:"Sofa Lantai 2",d:"Pilih sofa di lantai 2.",u:[["sf1","Sofa 1",6],["sf2","Sofa 2",6],["sf3","Sofa 3",6],["sf4","Sofa 4",6]]},
- depan:{n:"Depan Room",d:"Pilih area di depan room.",u:[["dr2","Depan Room 2",6],["dr4","Depan Room 4",6],["dr5","Depan Room 5",6],["dr6","Depan Room 6",6]]}
+ l1:{n:"Meja Lantai 1",d:"23 meja · 92 kursi. Meja digabung otomatis, posisi diatur tim kami saat hari-H."},
+ room:{n:"Room",d:"Room 1 sampai Room Super VIP, masing-masing ada batas minimal dan maksimal tamu.",u:[["r1","Room 1",8,12],["r2","Room 2",8,12],["r3","Room 3",5,10],["r4","Room 4",8,12],["r5","Room 5",8,12],["r6","Room 6",8,15],["rsv","Room Super VIP",12,20]]},
+ sofa:{n:"Sofa Lantai 2",d:"Sofa Lantai 2 A (maks 8 orang) dan B (maks 4 orang). Bisa digabung, total maks 12 orang.",u:[["sfa","Sofa Lantai 2 A",1,8],["sfb","Sofa Lantai 2 B",1,4],["sfab","Sofa Lantai 2 A + B (digabung)",9,12]]},
+ depan:{n:"Depan Room",d:"Meja dan sofa terpisah, tidak bisa digabung. Maks 4 orang per tempat.",u:[["dr2","Meja Depan Room 2",1,4],["dr4","Meja Depan Room 4",1,4],["dr5","Sofa Depan Room 5",1,4],["dr6","Sofa Depan Room 6",1,4]]}
 };
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -204,38 +204,54 @@ const dl=iso=>(DATES.find(d=>d.iso===iso)||{label:iso}).label;
 let db=null,isAdmin=false,adminSub=null,S={},B=[],LS="jhonnia27";
 function loadLocal(){try{B=JSON.parse(localStorage.getItem(LS)||"[]")||[]}catch(e){B=[]}rebuildS()}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(B))}catch(e){}}
-function rebuildS(){S={};B.forEach(b=>{const s=S[b.date]=S[b.date]||{tables:0,units:[]};s.tables+=b.tables||0;s.units=s.units.concat(b.units||[])})}
-function slotOf(iso){const s=S[iso]||{};return{tables:s.tables||0,units:new Set(s.units||[])}}
-function avail(iso){const s=slotOf(iso);return{ft:Math.max(0,T1-s.tables),used:s.units}}
-async function pushSlot(iso){ // hitung ulang dari semua booking tanggal itu (admin) atau tambah (pelanggan)
- const s=S[iso]||{tables:0,units:[]};await db.doc("slots/"+iso).set({tables:s.tables,units:s.units})}
+const T1FRESH=()=>Array(T1).fill(4);
+// Alokasi kursi Lantai 1: t = sisa kursi tiap meja (0-4)
+function alloc(t,g){t=t.slice();const n=Math.floor(g/4),r=g%4;
+ for(let i=0;i<n;i++){const k=t.indexOf(4);if(k<0)return null;t[k]=0}
+ const pick=(...fr)=>{for(const x of fr){const k=t.indexOf(x);if(k>=0)return k}return -1};
+ if(r===1){const k=pick(1,2,4,3);if(k<0)return null;t[k]-=1}
+ else if(r===2){const k=pick(2,4,3);if(k<0)return null;t[k]=t[k]===3?1:0}
+ else if(r===3){const k=pick(3,4);if(k<0)return null;t[k]=t[k]===3?0:1}
+ return t}
+function planText(g,t){const n=Math.floor(g/4),r=g%4,mj=k=>k>1?k+" meja digabung":"1 meja";
+ if(r===0)return mj(n);if(r===1)return mj(n)+" + 1 kursi tambahan";if(r===2)return mj(n+1);
+ return t.includes(3)?(n?mj(n)+" + ":"")+"mengisi 1 meja yang tersisa 3 kursi":mj(n+1)+" (sisa 1 kursi)"}
+function slotOf(iso){const s=S[iso]||{};return{t1:Array.isArray(s.t1)&&s.t1.length===T1?s.t1:T1FRESH(),units:new Set(s.units||[])}}
+function avail(iso){const s=slotOf(iso);return{t1:s.t1,seats:s.t1.reduce((a,b)=>a+b,0),used:s.units}}
+const isTaken=(u,av)=>u[0]==="sfab"?(av.used.has("sfa")||av.used.has("sfb")):av.used.has(u[0]);
+function replay(list){const s={t1:T1FRESH(),units:[]};list.slice().sort((a,b)=>a.ts-b.ts).forEach(b=>{if(b.area===AREAS.l1.n){const r=alloc(s.t1,b.guests);if(r)s.t1=r}else s.units=s.units.concat(b.units||[])});return s}
+function rebuildDate(iso){S[iso]=replay(B.filter(b=>b.date===iso))}
+function rebuildS(){S={};[...new Set(B.map(b=>b.date))].forEach(rebuildDate)}
+async function pushSlot(iso){const s=S[iso];await db.doc("slots/"+iso).set({t1:s.t1,units:s.units})}
 
 // ===== Form =====
 const f={area:"l1",units:new Set()};
+const fits=(u,g)=>g>=u[2]&&g<=u[3];
 function guests(){return Math.max(1,Math.min(92,parseInt($("guests").value,10)||1))}
 function areaState(k,g,iso){const a=AREAS[k],av=avail(iso);
- if(!a.u)return Math.ceil(g/SPT)<=av.ft?"ok":"full";
- const fit=a.u.filter(u=>u[2]>=g);if(!fit.length)return"hide";
- return fit.some(u=>!av.used.has(u[0]))?"ok":"full"}
+ if(!a.u){if(g<3)return"hide";return alloc(av.t1,g)?"ok":"full"}
+ const fit=a.u.filter(u=>fits(u,g));if(!fit.length)return"hide";
+ return fit.some(u=>!isTaken(u,av))?"ok":"full"}
 function renderAreas(){
  const g=guests(),iso=$("date").value,list=Object.keys(AREAS).filter(k=>areaState(k,g,iso)!=="hide");
- if(!list.includes(f.area)||areaState(f.area,g,iso)==="full"){const ok=list.find(k=>areaState(k,g,iso)==="ok");if(ok&&ok!==f.area){f.area=ok;f.units=new Set()}else if(!list.includes(f.area)){f.area="l1";f.units=new Set()}}
+ if(!list.includes(f.area)||areaState(f.area,g,iso)==="full"){const ok=list.find(k=>areaState(k,g,iso)==="ok");const nx=ok||(list.includes(f.area)?f.area:list[0]);if(nx!==f.area){f.area=nx;f.units=new Set()}}
  $("areas").innerHTML=list.map(k=>{const a=AREAS[k],st=areaState(k,g,iso);return`<button type="button" class="area ${f.area===k?"on":""}" data-k="${k}" ${st==="full"?"disabled":""}><b>${a.n}</b><small>${a.d}</small><span class="tag">${st==="full"?"Penuh di tanggal ini":a.u?"Anda pilih tempatnya":"Diatur otomatis"}</span></button>`}).join("");
  renderDetail();renderSummary();
 }
 function renderDetail(){
- const a=AREAS[f.area],iso=$("date").value,av=avail(iso),g=guests(),el=$("areaDetail"),hint=`<div class="hint" style="margin-top:12px">Pilihan otomatis menyesuaikan ${g} tamu: hanya area dan tempat yang muat yang ditampilkan.</div>`;
- if(!a.u){const need=Math.ceil(g/SPT);
-  el.innerHTML=hint+(need<=av.ft?`<div class="note">✓ Anda butuh <b>${need} meja</b> (${need*SPT} kursi). Sisa kuota tanggal ini: ${av.ft} meja. Penempatan meja tidak bisa dipilih, tim kami yang mengatur saat hari-H.</div>`:`<div class="note warn">Kuota Lantai 1 tidak cukup untuk ${g} tamu (sisa ${av.ft} meja / ${av.ft*SPT} kursi). Coba tanggal lain.</div>`);return}
- [...f.units].forEach(id=>{if(av.used.has(id)||unitName[id][2]<g)f.units.delete(id)});
- const fit=a.u.filter(u=>u[2]>=g);
- el.innerHTML=hint+`<div class="units">${fit.map(u=>{const taken=av.used.has(u[0]);return`<button type="button" class="unit ${f.units.has(u[0])?"on":""}" data-u="${u[0]}" ${taken?"disabled":""}><b>${u[1]}</b><small>${taken?"Sudah dipesan":"Maks "+u[2]+" orang"}</small></button>`}).join("")}</div>
- <div class="note">${f.units.size?`✓ Terpilih: ${[...f.units].map(i=>unitName[i][1]).join(", ")} (maks ${unitName[[...f.units][0]][2]} orang, cukup untuk ${g} tamu).`:"Ketuk salah satu tempat di atas untuk memilih."}</div>`;
+ const a=AREAS[f.area],iso=$("date").value,av=avail(iso),g=guests(),el=$("areaDetail");
+ const hint=`<div class="hint" style="margin-top:12px">${g<=2?"Untuk 1–2 tamu, kami arahkan ke Depan Room (Meja Lantai 1 mulai dari 3 tamu).":`Pilihan otomatis menyesuaikan ${g} tamu: hanya area dan tempat yang muat yang ditampilkan.`}</div>`;
+ if(!a.u){const nt=alloc(av.t1,g);
+  el.innerHTML=hint+(nt?`<div class="note">✓ Meja Lantai 1 berkapasitas 4 orang per meja, jadi meja akan digabung otomatis. Untuk <b>${g} tamu</b>: ${planText(g,av.t1)}. Sisa kursi tanggal ini ${av.seats} dari 92. Posisi meja diatur tim kami saat hari-H.</div>`:`<div class="note warn">Kursi Lantai 1 tidak cukup untuk ${g} tamu pada tanggal ini (sisa ${av.seats} kursi). Coba tanggal lain.</div>`);return}
+ [...f.units].forEach(id=>{if(isTaken(unitName[id],av)||!fits(unitName[id],g))f.units.delete(id)});
+ const fit=a.u.filter(u=>fits(u,g));
+ el.innerHTML=hint+`<div class="units">${fit.map(u=>{const taken=isTaken(u,av);return`<button type="button" class="unit ${f.units.has(u[0])?"on":""}" data-u="${u[0]}" ${taken?"disabled":""}><b>${u[1]}</b><small>${taken?"Sudah dipesan":(u[2]>1?u[2]+"–"+u[3]:"Maks "+u[3])+" orang"}</small></button>`}).join("")}</div>
+ <div class="note">${f.units.size?`✓ Terpilih: ${[...f.units].map(i=>unitName[i][1]).join(", ")} (cukup untuk ${g} tamu).`:"Ketuk salah satu tempat di atas untuk memilih."}</div>`;
 }
 function renderSummary(){
- const g=guests(),a=AREAS[f.area];
- const place=a.u?(f.units.size?[...f.units].map(i=>unitName[i][1]).join(", "):"Belum dipilih"):`${Math.ceil(g/SPT)} meja (otomatis)`;
- $("summary").innerHTML=[["Tanggal",dl($("date").value)],["Tamu",g+" orang"],["Area",a.n],["Tempat",place]].map(r=>`<div class="li"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("");
+ const g=guests(),a=AREAS[f.area],iso=$("date").value;
+ const place=a.u?(f.units.size?[...f.units].map(i=>unitName[i][1]).join(", "):"Belum dipilih"):planText(g,avail(iso).t1);
+ $("summary").innerHTML=[["Tanggal",dl(iso)],["Tamu",g+" orang"],["Area",a.n],["Tempat",place]].map(r=>`<div class="li"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("");
  $("dpv").textContent=rp(g*DPP);
 }
 function refreshForm(){renderAreas()}
@@ -249,21 +265,21 @@ $("submit").addEventListener("click",async()=>{
  const name=$("name").value.trim(),phone=$("phone").value.replace(/\D/g,""),iso=$("date").value,g=guests(),a=AREAS[f.area];
  if(name.length<2){toast("Isi nama pemesan dulu ya");$("name").focus();return}
  if(phone.length<9){toast("Nomor WhatsApp belum benar");$("phone").focus();return}
- const av=avail(iso);let tables=0,units=[];
- if(!a.u){tables=Math.ceil(g/SPT);if(tables>av.ft){toast("Kuota Lantai 1 tidak cukup, pilih tanggal lain");return}}
- else{units=[...f.units];if(!units.length){toast("Pilih tempat di "+a.n+" dulu");return}if(unitName[units[0]][2]<g){toast("Tempat terpilih belum muat untuk "+g+" tamu");return}if(units.some(u=>av.used.has(u))){toast("Tempat baru saja dipesan orang lain");refreshForm();return}}
+ const av=avail(iso);let newT=null,units=[],place="";
+ if(!a.u){newT=g>=3?alloc(av.t1,g):null;if(!newT){toast("Kursi Lantai 1 tidak cukup, pilih tanggal/area lain");return}place="Lantai 1: "+planText(g,av.t1)}
+ else{const sel=[...f.units][0];if(!sel){toast("Pilih tempat di "+a.n+" dulu");return}if(!fits(unitName[sel],g)){toast("Tempat terpilih belum sesuai untuk "+g+" tamu");return}if(isTaken(unitName[sel],av)){toast("Tempat baru saja dipesan orang lain");refreshForm();return}units=sel==="sfab"?["sfa","sfb"]:[sel];place=unitName[sel][1]}
  if(!$("agree").checked){toast("Centang persetujuan ketentuan dulu");return}
  const wd=phone.startsWith("0")?"62"+phone.slice(1):phone.startsWith("8")?"62"+phone:phone;
- const rec={id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:iso,name,phone:wd,guests:g,area:a.n,units,tables,place:a.u?units.map(i=>unitName[i][1]).join(", "):`${tables} meja Lantai 1 (otomatis)`,notes:$("notes").value.trim(),dp:false,minDp:g*DPP,ts:Date.now()};
+ const rec={id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:iso,name,phone:wd,guests:g,area:a.n,units,place,notes:$("notes").value.trim(),dp:false,minDp:g*DPP,ts:Date.now()};
  $("submit").disabled=true;
  try{
-  const s=S[iso]=S[iso]||{tables:0,units:[]};s.tables+=tables;s.units=s.units.concat(units);
+  const s=S[iso]={t1:newT||av.t1.slice(),units:[...av.used].concat(units)};
   B.push(rec);saveLocal();
   if(db){await db.doc("bookings/"+rec.id).set(rec);await pushSlot(iso)}
  }catch(err){toast("Tersimpan di perangkat ini. Lanjutkan ke WhatsApp admin.")}
  const msg=`Halo Admin Jhonnia Resto, saya ingin reservasi buka puasa:\n\n*Nama:* ${name}\n*Tanggal:* ${dl(iso)}\n*Jumlah tamu:* ${g} orang\n*Area:* ${a.n}\n*Tempat:* ${rec.place}\n*Min. DP 50%:* ${rp(rec.minDp)}\n*Catatan:* ${rec.notes||"-"}\n\nMohon kirim daftar menu dan info pembayaran DP. Saya paham reservasi bersifat no-cancel. Terima kasih.`;
  $("waGo").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
- $("okText").textContent=`${name}, reservasi ${g} orang di ${rec.place} pada ${dl(iso)} sudah tercatat. Satu langkah lagi: pilih menu dan DP lewat WhatsApp.`;
+ $("okText").textContent=`${name}, reservasi ${g} orang (${rec.place}) pada ${dl(iso)} sudah tercatat. Satu langkah lagi: pilih menu dan DP lewat WhatsApp.`;
  $("okModal").classList.add("on");$("submit").disabled=false;
  f.units=new Set();$("agree").checked=false;renderAreas();renderAvail();renderAdmin();
 });
@@ -272,9 +288,9 @@ $("okClose").onclick=()=>$("okModal").classList.remove("on");
 // ===== Ketersediaan =====
 function renderAvail(){
  const iso=$("cdate").value,av=avail(iso);
- const cnt=k=>AREAS[k].u.filter(u=>!av.used.has(u[0])).length;
- $("avGrid").innerHTML=[["Meja Lantai 1",av.ft+" meja"],["Room",cnt("room")+" / 7"],["Sofa Lantai 2",cnt("sofa")+" / 4"],["Depan Room",cnt("depan")+" / 4"]].map(r=>`<div class="cell"><small style="color:var(--mut);font-weight:600">${r[0]}</small><br><b>${r[1]}</b><br><small style="color:var(--mut)">tersedia</small></div>`).join("");
- $("f1bar").style.width=(av.ft/T1*100)+"%";$("f1txt").textContent=`${av.ft} dari ${T1} meja tersedia (${av.ft*SPT} dari 92 kursi)`;
+ const cnt=k=>AREAS[k].u.filter(u=>u[0]!=="sfab"&&!av.used.has(u[0])).length,full=av.t1.filter(x=>x===4).length;
+ $("avGrid").innerHTML=[["Meja Lantai 1",av.seats+" kursi"],["Room",cnt("room")+" / 7"],["Sofa Lantai 2",cnt("sofa")+" / 2"],["Depan Room",cnt("depan")+" / 4"]].map(r=>`<div class="cell"><small style="color:var(--mut);font-weight:600">${r[0]}</small><br><b>${r[1]}</b><br><small style="color:var(--mut)">tersedia</small></div>`).join("");
+ $("f1bar").style.width=(av.seats/(T1*SPT)*100)+"%";$("f1txt").textContent=`${av.seats} dari ${T1*SPT} kursi tersedia (${full} meja masih kosong utuh)`;
  refreshForm();
 }
 $("cdate").addEventListener("change",renderAvail);
@@ -298,7 +314,7 @@ $("delNo").onclick=()=>{pendDel=null;$("delModal").classList.remove("on")};
 $("delYes").onclick=async()=>{
  if(!pendDel||!isAdmin)return;const b=pendDel;pendDel=null;$("delModal").classList.remove("on");
  B=B.filter(x=>x.id!==b.id);saveLocal();
- const iso=b.date,rest=B.filter(x=>x.date===iso);S[iso]={tables:rest.reduce((s,x)=>s+(x.tables||0),0),units:rest.flatMap(x=>x.units||[])};
+ const iso=b.date;rebuildDate(iso);
  if(db)try{await db.doc("bookings/"+b.id).delete();await pushSlot(iso)}catch(x){toast("Gagal menyinkronkan")}
  renderAdmin();renderAvail();toast("Reservasi dihapus")};
 $("aFilter").addEventListener("change",renderAdmin);$("aSearch").addEventListener("input",renderAdmin);
@@ -332,7 +348,7 @@ loadLocal();renderAreas();renderAvail();
 (async()=>{
  try{db=(typeof claude!=="undefined")?await claude.use("db"):null}catch(e){db=null}
  if(!db)return;
- db.collection("slots").onSnapshot(s=>{const m={};s.docs.forEach(d=>{const x=d.data()||{};m[d.id]={tables:x.tables||0,units:x.units||[]}});S=m;renderAvail();renderAdmin()},()=>{});
+ db.collection("slots").onSnapshot(s=>{const m={};s.docs.forEach(d=>{const x=d.data()||{};m[d.id]={t1:Array.isArray(x.t1)&&x.t1.length===T1?x.t1:null,units:x.units||[]}});S=m;renderAvail();renderAdmin()},()=>{});
  if(isAdmin)startAdminSync();
 })();
 })();
