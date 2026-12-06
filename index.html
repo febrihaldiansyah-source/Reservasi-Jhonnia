@@ -1,1038 +1,336 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jhonnia Resto — Reservasi Buka Puasa Ramadhan 2027</title>
-
-    <!-- Tipografi Poppins & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Ikon Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- SheetJS untuk Ekspor Excel (.xlsx) -->
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        heading: ['"Poppins"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eff6ff',
-                            100: '#dbeafe',
-                            200: '#bfdbfe',
-                            300: '#93c5fd',
-                            400: '#60a5fa',
-                            500: '#3b82f6',
-                            600: '#2563eb',
-                            700: '#1d4ed8',
-                            800: '#1e40af',
-                            900: '#1e3a8a',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jhonnia Resto — Reservasi Buka Puasa Ramadhan 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8ff;--card:#fff;--ink:#0b1b33;--mut:#5b6b85;--line:#dbe6f5;--b1:#1c63d6;--b2:#3b8bff;--b3:#eaf3ff;--ok:#0f9d6b;--bad:#d6364b;--sh:0 10px 30px rgba(11,61,145,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#1c63d6;z-index:60}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
+.logo i{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--b1),var(--b2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px;margin-top:22px;box-shadow:var(--sh)}.tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--mut);padding:12px 8px;border-radius:12px;cursor:pointer;transition:.2s}.tabs button.on{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff}
+.btn{border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:12px 20px;background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;box-shadow:0 8px 20px rgba(29,111,232,.3);transition:.2s;text-decoration:none;display:inline-block}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.ghost{background:var(--card);color:var(--b1);box-shadow:none;border:1px solid var(--line)}.btn.sm{padding:8px 14px;font-size:13px;margin-left:14px}
+.hero{background:radial-gradient(900px 400px at 85% -10%,#ffffff55,transparent),linear-gradient(135deg,#1c63d6,#3b8bff 60%,#7ab8ff);color:#fff;padding:42px 0 92px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.08;letter-spacing:-.03em;margin:14px 0;font-weight:800;max-width:720px}
+.hero p{max-width:560px;color:#d6e6ff;font-size:17px;margin:0 0 26px}
+.chip{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.hero .btn{background:#fff;color:var(--b1);box-shadow:0 10px 24px rgba(0,0,0,.2)}.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-62px;position:relative}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh)}
+.stat b{display:block;font-size:26px;letter-spacing:-.02em;color:var(--b1)}.stat span{font-size:13px;color:var(--mut);font-weight:500}
+section{padding:24px 0 0}h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;align-items:start}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--sh)}
+.step{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-weight:800;font-size:17px}
+.step em{width:30px;height:30px;border-radius:50%;background:var(--b3);color:var(--b2);display:grid;place-items:center;font-style:normal;font-size:14px}
+.step+.row,.fg+.fg{margin-top:0}.blk+.blk{margin-top:28px;padding-top:26px;border-top:1px dashed var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 6px}.hint{font-size:12px;color:var(--mut);margin-top:5px;font-weight:500}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:0;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--b2);box-shadow:0 0 0 4px rgba(29,111,232,.15)}
+.fg{margin-bottom:14px}
+.qty{display:flex;gap:8px}.qty button{width:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--b2);font-size:20px;font-weight:700;cursor:pointer}.qty input{text-align:center;font-weight:700}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.areas{grid-template-columns:1fr}}
+.area{border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:.18s;background:var(--card);text-align:left;font:inherit;color:inherit}
+.area:hover{border-color:var(--b2)}.area.on{border-color:var(--b2);background:var(--b3);box-shadow:0 0 0 3px rgba(29,111,232,.15)}
+.area .ic{font-size:24px}.area b{display:block;margin-top:6px}.area small{color:var(--mut);font-size:12.5px;display:block}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--b3);color:var(--b2);margin-top:8px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:14px}
+.unit{border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--card);font:inherit;color:inherit;text-align:left;transition:.15s}
+.unit b{display:block;font-size:14px}.unit small{color:var(--mut);font-size:12px}
+.unit.on{background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff;border-color:transparent}.unit.on small{color:#d6e6ff}
+.unit:disabled{opacity:.45;cursor:not-allowed;background:var(--b3);text-decoration:line-through}
+.note{border-radius:14px;padding:13px 15px;font-size:13.5px;margin-top:14px;font-weight:500;background:var(--b3);color:var(--b1)}.note.warn{background:#fff1f2;color:#9f1239}.sum{position:sticky;top:86px}.sum h3{margin:0 0 14px}
+.li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.li span{color:var(--mut)}.li b{text-align:right}
+.dp{margin:16px 0;border-radius:16px;padding:18px;background:linear-gradient(135deg,var(--b1),var(--b2));color:#fff}.dp small{opacity:.85}.dp b{display:block;font-size:28px;letter-spacing:-.02em}
+.chk{display:flex;gap:10px;font-size:13px;color:var(--mut);margin:14px 0;font-weight:500}.chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--b2)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:760px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.rule i{font-style:normal;font-size:22px;font-weight:800;color:var(--b2)}.rule b{display:block;margin:6px 0 4px}.rule p{margin:0;font-size:14px;color:var(--mut)}
+.bar{height:10px;border-radius:99px;background:var(--b3);overflow:hidden;margin:8px 0 4px}.bar div{height:100%;background:linear-gradient(90deg,var(--b2),var(--b1));border-radius:99px;transition:.4s}
+.av{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}@media(max-width:760px){.av{grid-template-columns:1fr 1fr}}
+.av .cell{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--card)}.av .cell b{font-size:22px;color:var(--b1)}.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}.pill.y{background:#dcfce7;color:#166534}.pill.n{background:#fef3c7;color:#92400e}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px;margin-top:16px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}th{background:var(--b3);text-align:left;padding:12px 14px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.ib{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;font-size:13px;font-weight:600;color:var(--ink);text-decoration:none;display:inline-block}.ib.d{color:var(--bad)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.tools>*{flex:1;min-width:160px}
+footer{margin-top:44px;background:#1c63d6;color:#e3efff;padding:34px 0;font-size:14px}footer b{color:#fff}.adm{display:inline-block;margin-top:14px;color:#cfe3ff;font-size:11px;text-decoration:none;opacity:.6}.adm:hover{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(5,15,40,.6);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px;z-index:100}.modal.on{display:grid}
+.mb{background:var(--card);border-radius:24px;max-width:460px;width:100%;padding:30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .25s}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
+.ok{width:68px;height:68px;border-radius:50%;background:#dcfce7;color:var(--ok);display:grid;place-items:center;font-size:34px;margin:0 auto 12px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0b1b33;color:#fff;padding:12px 20px;border-radius:14px;font-weight:600;font-size:14px;z-index:200;opacity:0;pointer-events:none;transition:.25s;max-width:90vw}#toast.on{opacity:1}
+.hid{display:none!important}
+</style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
+<body>
+<header><div class="wrap nav">
+  <div class="logo"><i>J</i><span>Jhonnia Resto</span></div>
+  <a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/6282269273541">WhatsApp Admin</a>
+</div></header>
 
-    <!-- Kontainer Notifikasi Toast -->
-    <div id="toastContainer" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+<div id="publicView">
+<div class="hero"><div class="wrap">
+  <span class="chip">Ramadhan 1448 H · 8 Februari – 9 Maret 2027</span>
+  <h1>Buka puasa bersama, tempat sudah pasti.</h1>
+  <p>Pilih tanggal dan area favorit Anda, kirim reservasi, lalu selesaikan menu dan DP lewat WhatsApp. Tidak sampai 2 menit.</p>
+  <button class="btn" data-tab="booking">Pesan Sekarang</button> <button class="btn ghost" data-tab="cek">Cek Ketersediaan</button>
+</div></div>
 
-    <!-- Header Ringkas -->
-    <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-brand-700 text-white shadow-md sticky top-0 z-40">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-moon text-amber-300 text-base sm:text-lg"></i>
-                </div>
-                <div>
-                    <h1 class="font-heading font-bold text-sm sm:text-lg tracking-tight leading-tight">
-                        Jhonnia Resto — Buka Puasa 2027
-                    </h1>
-                    <p class="text-[11px] sm:text-xs text-blue-100/90 font-medium">Periode Ramadhan • 8 Februari – 9 Maret 2027</p>
-                </div>
-            </div>
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>30 Hari</b><span>Buka puasa Ramadhan</span></div>
+    <div class="stat"><b>23 Meja</b><span>Lantai 1 · 92 kursi</span></div>
+    <div class="stat"><b>Rp20rb</b><span>DP minimal per orang</span></div>
+    <div class="stat"><b>14 Unit</b><span>Room, sofa &amp; depan room</span></div>
+  </div>
 
-            <span id="connectionStatus" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0">
-                <span class="w-2 h-2 rounded-full bg-amber-400 mr-1.5 animate-pulse"></span> Menghubungkan...
-            </span>
+  <div class="tabs" id="tabs"><button class="on" data-tab="booking">Reservasi</button><button data-tab="cek">Cek Ketersediaan</button><button data-tab="aturan">Informasi Reservasi</button></div>
+
+  <section id="booking" class="panel">
+    <h2>Form Reservasi</h2><p class="sub">Isi 3 langkah di bawah. Ringkasan pesanan Anda tampil otomatis di samping.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="blk">
+          <div class="step"><em>1</em>Data Pemesan</div>
+          <div class="row">
+            <div class="fg"><label for="name">Nama lengkap</label><input id="name" placeholder="Contoh: Budi Santoso" autocomplete="name"></div>
+            <div class="fg"><label for="phone">Nomor WhatsApp</label><input id="phone" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel"></div>
+          </div>
         </div>
-    </header>
-
-    <!-- Konten Utama -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
-
-        <!-- ================================================================= -->
-        <!-- HALAMAN UTAMA PELANGGAN (RINGKAS TANPA SCROLL PANJANG)            -->
-        <!-- ================================================================= -->
-        <section id="customerView" class="space-y-4">
-
-            <!-- Dua Tombol Modal Ringkas di Bagian Atas -->
-            <div class="grid grid-cols-2 gap-3">
-                <button type="button" id="openInfoModalBtn"
-                    class="flex items-center justify-center space-x-2 px-4 py-3 rounded-2xl bg-white hover:bg-blue-50 text-brand-800 font-heading font-bold text-xs sm:text-sm border border-blue-200 shadow-sm transition active:scale-[0.99]">
-                    <i class="fa-solid fa-circle-info text-brand-600 text-sm sm:text-base"></i>
-                    <span>Info &amp; Ketentuan</span>
-                </button>
-
-                <button type="button" id="openAvailabilityModalBtn"
-                    class="flex items-center justify-center space-x-2 px-4 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-800 font-heading font-bold text-xs sm:text-sm border border-emerald-200 shadow-sm transition active:scale-[0.99]">
-                    <i class="fa-solid fa-table-cells-large text-emerald-600 text-sm sm:text-base"></i>
-                    <span>Cek Tempat Tersedia</span>
-                </button>
-            </div>
-
-            <!-- Kartu Formulir Reservasi -->
-            <div id="bookingFormWrapper" class="bg-white rounded-3xl shadow-md border border-slate-200/90 overflow-hidden">
-                <div class="bg-gradient-to-r from-brand-50 to-blue-50/60 border-b border-blue-100 px-5 sm:px-7 py-3.5 flex items-center justify-between">
-                    <div class="flex items-center space-x-2">
-                        <span class="w-7 h-7 rounded-lg bg-brand-700 text-white text-xs flex items-center justify-center">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </span>
-                        <h2 class="font-heading font-bold text-sm sm:text-base text-brand-950">Formulir Reservasi Buka Puasa</h2>
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-semibold text-rose-600">* Wajib diisi</span>
-                </div>
-
-                <form id="reservationForm" class="p-5 sm:p-6 space-y-4">
-                    <!-- Nama & WhatsApp -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label for="custName" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                                Nama Pemesan <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                    <i class="fa-solid fa-user"></i>
-                                </span>
-                                <input type="text" id="custName" required placeholder="Nama lengkap Anda"
-                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm font-medium">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="custPhone" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                                No. WhatsApp <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                    <i class="fa-brands fa-whatsapp text-base"></i>
-                                </span>
-                                <input type="tel" id="custPhone" required placeholder="Contoh: 081234567890"
-                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm font-medium">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tanggal Buka Puasa & Jumlah Tamu -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label for="bookingDate" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                                Tanggal Buka Puasa (8 Feb – 9 Mar 2027) <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <select id="bookingDate" required
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm font-medium appearance-none cursor-pointer pr-9">
-                                </select>
-                                <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
-                                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="guestCount" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                                Jumlah Tamu (Pax) <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                    <i class="fa-solid fa-users"></i>
-                                </span>
-                                <input type="number" id="guestCount" min="1" max="80" value="4" required
-                                    class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm font-bold text-brand-800">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Pilihan Area & Alokasi Unit Otomatis -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1 border-t border-slate-100">
-                        <div>
-                            <label for="areaPreference" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                                Pilihan Area <span class="text-rose-500">*</span>
-                            </label>
-                            <div class="relative">
-                                <select id="areaPreference" required
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm font-semibold text-slate-800 appearance-none cursor-pointer pr-9">
-                                    <option value="AUTO">Otomatis (Rekomendasi Terbaik)</option>
-                                    <option value="Meja Lantai 1">Meja Lantai 1 (4 Pax/Meja)</option>
-                                    <option value="Sofa Lantai 2">Sofa Lantai 2 (Hingga 6 Pax/Unit)</option>
-                                    <option value="Area Depan Room">Area Depan Room (4 Pax/Meja)</option>
-                                    <option value="Private Room">Private Room (8–10 Pax/Room)</option>
-                                </select>
-                                <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
-                                    <i class="fa-solid fa-chevron-down text-xs"></i>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="bookingNotes" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                                Catatan Tambahan <span class="text-slate-400 font-normal">(Opsional)</span>
-                            </label>
-                            <input type="text" id="bookingNotes" placeholder="Contoh: Rombongan keluarga, tiba pukul 17.30"
-                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-600 focus:ring-4 focus:ring-brand-500/10 outline-none transition text-sm">
-                        </div>
-                    </div>
-
-                    <!-- Kotak Preview Alokasi Otomatis + Ringkasan DP 50% -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                        <div id="allocationPreviewBox" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start space-x-3">
-                            <span class="w-8 h-8 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5">
-                                <i class="fa-solid fa-chair text-sm"></i>
-                            </span>
-                            <div class="min-w-0 flex-1">
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Alokasi Unit Otomatis</p>
-                                <p id="allocatedUnitTitle" class="font-heading font-bold text-xs sm:text-sm text-slate-900 truncate mt-0.5">Memuat...</p>
-                                <p id="allocatedUnitSub" class="text-[11px] text-slate-500 mt-0.5">Menyesuaikan jumlah tamu &amp; stok</p>
-                            </div>
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-brand-50 to-blue-50 border border-blue-200 flex items-center justify-between">
-                            <div>
-                                <p class="text-[11px] font-bold uppercase tracking-wider text-brand-800">Wajib Minimal DP 50%</p>
-                                <p class="text-[11px] text-slate-600 mt-0.5"><span id="dpGuestCountLabel">4</span> pax × Rp 20.000/org</p>
-                            </div>
-                            <div class="text-right">
-                                <p id="dpAmountBadge" class="font-heading font-extrabold text-base sm:text-lg text-brand-800">Rp 80.000</p>
-                                <span class="text-[10px] font-semibold text-brand-600">Menu via WhatsApp</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Tombol Submit -->
-                    <div class="pt-1">
-                        <button type="submit" id="openConfirmBtn"
-                            class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-800 hover:to-brand-700 active:scale-[0.99] text-white font-heading font-bold text-sm sm:text-base shadow-lg shadow-brand-600/25 transition flex items-center justify-center space-x-2.5">
-                            <span>Lanjutkan Konfirmasi Reservasi</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Kartu Sukses Setelah Tempat Terkunci -->
-            <div id="bookingSuccessCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-emerald-200 text-center space-y-5">
-                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-2xl shadow-inner">
-                    <i class="fa-solid fa-check"></i>
-                </div>
-                <div class="space-y-1 max-w-md mx-auto">
-                    <h3 class="font-heading font-bold text-xl text-slate-900">Reservasi Berhasil Tercatat!</h3>
-                    <p class="text-xs sm:text-sm text-slate-600">
-                        Tempat Anda sudah terkunci. Silakan kirim detail reservasi ke WhatsApp Admin untuk pemilihan menu dan pembayaran DP minimal 50%.
-                    </p>
-                </div>
-
-                <div id="receiptDetailsBox" class="max-w-md mx-auto bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left text-xs sm:text-sm space-y-2">
-                </div>
-
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
-                    <a id="reopenWaBtn" href="#" target="_blank" rel="noopener noreferrer"
-                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center space-x-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>Kirim ke WhatsApp Admin</span>
-                    </a>
-                    <button type="button" id="newBookingResetBtn"
-                        class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
-                        Buat Reservasi Baru
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- HALAMAN PANEL ADMIN (TERKUNCI HINGGA LOGIN PIN BERHASIL)          -->
-        <!-- ================================================================= -->
-        <section id="adminView" class="hidden space-y-5">
-            <!-- Header Admin -->
-            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-blue-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <div class="flex items-center space-x-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-brand-700 text-white text-[11px] font-bold uppercase tracking-wider">Admin Panel</span>
-                        <h2 class="font-heading font-bold text-lg sm:text-xl text-slate-900">Kelola Reservasi Jhonnia Resto</h2>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">Kelola jadwal buka puasa Ramadhan 2027, status DP, dan ekspor data ke Excel (.xlsx).</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" id="openAddBookingModalBtn" class="px-3.5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center space-x-1.5">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>Tambah Booking</span>
-                    </button>
-                    <button type="button" id="downloadExcelBtn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center space-x-1.5">
-                        <i class="fa-solid fa-file-excel"></i>
-                        <span>Download Excel (.xlsx)</span>
-                    </button>
-                    <button type="button" id="openAdminSettingsBtn" class="px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-brand-700 border border-blue-200 text-xs sm:text-sm font-semibold transition">
-                        <i class="fa-solid fa-key mr-1"></i> Ubah PIN
-                    </button>
-                    <button type="button" id="backToCustomerBtn" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
-                        <i class="fa-solid fa-arrow-left mr-1"></i> Form Depan
-                    </button>
-                    <button type="button" id="adminLogoutBtn" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-semibold transition">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Keluar
-                    </button>
-                </div>
-            </div>
-
-            <!-- Ringkasan Statistik Admin -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
-                    <p class="text-[11px] font-bold text-slate-500 uppercase">Total Bookings</p>
-                    <p id="statTotalBookings" class="font-heading font-bold text-xl sm:text-2xl text-slate-900 mt-1">0</p>
-                </div>
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
-                    <p class="text-[11px] font-bold text-slate-500 uppercase">Total Tamu</p>
-                    <p id="statTotalGuests" class="font-heading font-bold text-xl sm:text-2xl text-brand-700 mt-1">0 Pax</p>
-                </div>
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
-                    <p class="text-[11px] font-bold text-slate-500 uppercase">DP Lunas</p>
-                    <p id="statPaidDpCount" class="font-heading font-bold text-xl sm:text-2xl text-emerald-700 mt-1">0</p>
-                </div>
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
-                    <p class="text-[11px] font-bold text-slate-500 uppercase">Belum DP</p>
-                    <p id="statUnpaidDpCount" class="font-heading font-bold text-xl sm:text-2xl text-amber-600 mt-1">0</p>
-                </div>
-            </div>
-
-            <!-- Filter & Pencarian Admin -->
-            <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-slate-200/80 grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                <div>
-                    <label for="adminDateFilter" class="block text-xs font-bold text-slate-600 uppercase mb-1">Filter Tanggal</label>
-                    <select id="adminDateFilter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm font-medium outline-none focus:border-brand-600">
-                        <option value="ALL">Semua Tanggal Ramadhan 2027</option>
-                    </select>
-                </div>
-                <div class="md:col-span-2">
-                    <label for="adminSearchInput" class="block text-xs font-bold text-slate-600 uppercase mb-1">Cari Nama / No. WA / Unit Tempat</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </span>
-                        <input type="text" id="adminSearchInput" placeholder="Ketik nama pemesan, nomor WhatsApp, atau unit meja/room..."
-                            class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm outline-none focus:bg-white focus:border-brand-600">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tabel Data Reservasi Admin -->
-            <div class="bg-white rounded-3xl shadow-sm border border-slate-200/80 overflow-hidden">
-                <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                    <h3 class="font-heading font-bold text-sm sm:text-base text-slate-900">Daftar Reservasi Masuk</h3>
-                    <span id="tableResultCount" class="text-xs font-semibold text-slate-500">0 data</span>
-                </div>
-
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                <th class="py-3.5 px-4">Pemesan &amp; No. WA</th>
-                                <th class="py-3.5 px-4">Tanggal</th>
-                                <th class="py-3.5 px-4">Tamu &amp; Min. DP 50%</th>
-                                <th class="py-3.5 px-4">Area &amp; Unit</th>
-                                <th class="py-3.5 px-4">Status DP</th>
-                                <th class="py-3.5 px-4 text-right">Aksi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="adminBookingsTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                        </tbody>
-                    </table>
-                </div>
-
-                <div id="adminEmptyState" class="hidden py-10 px-6 text-center space-y-1.5">
-                    <p class="font-heading font-bold text-slate-700 text-sm">Belum ada data reservasi</p>
-                    <p class="text-xs text-slate-500">Tidak ditemukan data booking untuk filter saat ini.</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer dengan Link Admin Tersamar (Tanpa Petunjuk PIN) -->
-    <footer class="bg-white border-t border-slate-200/80 py-3.5 mt-6">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 flex items-center justify-between text-xs text-slate-500">
-            <p class="font-medium text-slate-600">&copy; 2027 Jhonnia Resto</p>
-            <div class="flex items-center space-x-3">
-                <span>WA Admin: <strong class="text-brand-700">0822-6927-3541</strong></span>
-                <button id="toggleAdminBtn" type="button"
-                    class="text-slate-300 hover:text-slate-600 transition font-medium px-1.5 py-0.5 rounded">
-                    Admin
-                </button>
-            </div>
+        <div class="blk">
+          <div class="step"><em>2</em>Tanggal &amp; Jumlah Tamu</div>
+          <div class="row">
+            <div class="fg"><label for="date">Tanggal buka puasa</label><select id="date"></select></div>
+            <div class="fg"><label for="guests">Jumlah tamu</label><div class="qty"><button type="button" id="minus" aria-label="Kurangi">−</button><input id="guests" type="number" min="1" max="92" value="4" inputmode="numeric"><button type="button" id="plus" aria-label="Tambah">+</button></div></div>
+          </div>
         </div>
-    </footer>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 1: INFO & KETENTUAN RESERVASI                                   -->
-    <!-- ===================================================================== -->
-    <div id="infoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-blue-100 max-h-[90vh] flex flex-col">
-            <div class="bg-gradient-to-r from-brand-900 to-brand-700 px-6 py-4 text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center space-x-2.5">
-                    <i class="fa-solid fa-circle-info text-blue-200 text-lg"></i>
-                    <h3 class="font-heading font-bold text-base">Info &amp; Ketentuan Reservasi</h3>
-                </div>
-                <button type="button" id="closeInfoModalBtn" class="text-white/80 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="p-5 sm:p-6 space-y-3.5 overflow-y-auto text-xs sm:text-sm">
-                <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex items-start space-x-3">
-                    <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                    </span>
-                    <div>
-                        <p class="font-heading font-bold text-slate-900">Pemilihan &amp; Pemesanan Menu via WhatsApp</p>
-                        <p class="text-slate-600 mt-0.5 leading-relaxed">
-                            Daftar menu dan pemesanan makanan buka puasa dikirimkan melalui <strong>WhatsApp Admin (082269273541)</strong> setelah Anda mengisi formulir reservasi.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 flex items-start space-x-3">
-                    <span class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid fa-utensils text-sm"></i>
-                    </span>
-                    <div>
-                        <p class="font-heading font-bold text-slate-900">Karaoke Tutup Selama Ramadhan</p>
-                        <p class="text-slate-600 mt-0.5 leading-relaxed">
-                            Selama bulan suci Ramadhan, fasilitas karaoke tutup. Seluruh <strong>Private Room</strong> difungsikan khusus untuk tempat makan buka puasa bersama.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-blue-50/80 border border-blue-200 flex items-start space-x-3">
-                    <span class="w-8 h-8 rounded-xl bg-brand-700 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid fa-wallet text-sm"></i>
-                    </span>
-                    <div>
-                        <p class="font-heading font-bold text-slate-900">Wajib DP 50% (Minimal Rp 20.000 / Orang)</p>
-                        <p class="text-slate-600 mt-0.5 leading-relaxed">
-                            Booking wajib disertai DP <strong>50% dari total pesanan</strong> (minimal <strong>Rp 20.000/orang</strong> dari asumsi minimum belanja Rp 40.000/orang; contoh: 4 tamu = minimal DP <strong>Rp 80.000</strong>).
-                        </p>
-                    </div>
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-rose-50/80 border border-rose-200 flex items-start space-x-3">
-                    <span class="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                        <i class="fa-solid fa-triangle-exclamation text-sm"></i>
-                    </span>
-                    <div>
-                        <p class="font-heading font-bold text-rose-950">Komitmen Reservasi Fix (Tidak Dapat Dibatalkan)</p>
-                        <p class="text-slate-700 mt-0.5 leading-relaxed">
-                            Harap pastikan rencana kedatangan Anda sudah <strong>fix</strong> sebelum melakukan reservasi. Reservasi yang sudah terkonfirmasi <strong>tidak dapat dibatalkan (no-cancel)</strong>.
-                        </p>
-                    </div>
-                </div>
-
-                <button type="button" id="ackInfoModalBtn"
-                    class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-heading font-bold text-xs sm:text-sm transition">
-                    Mengerti &amp; Tutup
-                </button>
-            </div>
+        <div class="blk">
+          <div class="step"><em>3</em>Pilih Area</div>
+          <div class="areas" id="areas"></div>
+          <div id="areaDetail"></div>
+          <div class="fg" style="margin-top:20px"><label for="notes">Catatan <span style="font-weight:500;color:var(--mut)">(opsional)</span></label><input id="notes" placeholder="Contoh: datang jam 17.30, acara keluarga"></div>
         </div>
+      </div>
+
+      <aside class="card sum">
+        <h3>Ringkasan Pesanan</h3>
+        <div id="summary"></div>
+        <div class="dp"><small>Minimal DP 50%</small><b id="dpv">Rp 0</b><small>Rp 20.000 × jumlah tamu</small></div>
+        <label class="chk"><input type="checkbox" id="agree"><span>Saya setuju jadwal sudah pasti (<b>no-cancel</b>) dan bersedia DP minimal 50%. Menu dipilih lewat WhatsApp.</span></label>
+        <button class="btn" id="submit" style="width:100%">Kirim Reservasi</button>
+        <div class="hint" style="text-align:center;margin-top:10px">Setelah dikirim, Anda diarahkan ke WhatsApp admin.</div>
+      </aside>
     </div>
+  </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 2: CEK TEMPAT TERSEDIA (REAL-TIME PER TANGGAL)                  -->
-    <!-- ===================================================================== -->
-    <div id="availabilityModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 max-h-[90vh] flex flex-col">
-            <div class="bg-gradient-to-r from-brand-900 to-brand-700 px-5 sm:px-6 py-4 text-white flex items-center justify-between gap-3 shrink-0">
-                <div class="flex items-center space-x-2.5">
-                    <i class="fa-solid fa-table-cells-large text-emerald-300"></i>
-                    <h3 class="font-heading font-bold text-sm sm:text-base">Cek Ketersediaan Tempat</h3>
-                </div>
-                <button type="button" id="closeAvailabilityModalBtn" class="text-white/80 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                    <label for="checkerDateSelect" class="text-xs font-bold text-slate-700">Tanggal Buka Puasa:</label>
-                    <select id="checkerDateSelect" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-brand-800 outline-none focus:border-brand-600">
-                    </select>
-                </div>
-
-                <!-- Ringkasan Sisa 4 Area -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-                    <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
-                        <p class="text-[11px] font-semibold text-slate-600">Meja Lantai 1</p>
-                        <p id="availStatFloor1" class="font-heading font-bold text-sm sm:text-base text-brand-800 mt-0.5">10 / 10</p>
-                        <p class="text-[10px] text-slate-400">4 pax/meja</p>
-                    </div>
-                    <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
-                        <p class="text-[11px] font-semibold text-slate-600">Sofa Lantai 2</p>
-                        <p id="availStatSofa2" class="font-heading font-bold text-sm sm:text-base text-brand-800 mt-0.5">4 / 4</p>
-                        <p class="text-[10px] text-slate-400">Hingga 6 pax/unit</p>
-                    </div>
-                    <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
-                        <p class="text-[11px] font-semibold text-slate-600">Area Depan Room</p>
-                        <p id="availStatFrontRoom" class="font-heading font-bold text-sm sm:text-base text-brand-800 mt-0.5">4 / 4</p>
-                        <p class="text-[10px] text-slate-400">4 pax/meja</p>
-                    </div>
-                    <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
-                        <p class="text-[11px] font-semibold text-slate-600">Private Room</p>
-                        <p id="availStatRooms" class="font-heading font-bold text-sm sm:text-base text-brand-800 mt-0.5">6 / 6</p>
-                        <p class="text-[10px] text-slate-400">8–10 pax/room</p>
-                    </div>
-                </div>
-
-                <!-- Rincian Unit per Area -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                    <div class="p-3.5 rounded-2xl border border-slate-200 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <span class="font-heading font-bold text-slate-800">Meja Lantai 1 (10 Meja)</span>
-                            <span class="text-[10px] text-emerald-700 font-semibold">Hijau = Tersedia</span>
-                        </div>
-                        <div id="publicFloor1List" class="grid grid-cols-5 gap-1.5"></div>
-                    </div>
-
-                    <div class="p-3.5 rounded-2xl border border-slate-200 space-y-2">
-                        <span class="block font-heading font-bold text-slate-800">Sofa Lantai 2 (4 Unit)</span>
-                        <div id="publicSofa2List" class="grid grid-cols-2 gap-1.5"></div>
-                    </div>
-
-                    <div class="p-3.5 rounded-2xl border border-slate-200 space-y-2">
-                        <span class="block font-heading font-bold text-slate-800">Area Depan Room (4 Meja)</span>
-                        <div id="publicFrontRoomList" class="grid grid-cols-2 gap-1.5"></div>
-                    </div>
-
-                    <div class="p-3.5 rounded-2xl border border-slate-200 space-y-2">
-                        <span class="block font-heading font-bold text-slate-800">Private Room (6 Room)</span>
-                        <div id="publicRoomsList" class="grid grid-cols-2 gap-1.5"></div>
-                    </div>
-                </div>
-
-                <button type="button" id="applyCheckerDateBtn"
-                    class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-heading font-bold text-xs sm:text-sm transition">
-                    Pilih Tanggal Ini untuk Reservasi
-                </button>
-            </div>
-        </div>
+  <section id="cek" class="panel hid">
+    <h2>Cek Ketersediaan</h2><p class="sub">Data diperbarui otomatis setiap ada reservasi masuk.</p>
+    <div class="card">
+      <label for="cdate">Pilih tanggal</label><select id="cdate" style="max-width:380px"></select>
+      <div class="av" id="avGrid"></div>
+      <div style="margin-top:20px"><b>Kuota Meja Lantai 1</b><div class="bar"><div id="f1bar"></div></div><div class="hint" id="f1txt"></div></div>
     </div>
+  </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 3: KONFIRMASI KOMITMEN SEBELUM KIRIM WHATSAPP                   -->
-    <!-- ===================================================================== -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-blue-100 max-h-[92vh] flex flex-col">
-            <div class="bg-gradient-to-r from-brand-800 to-brand-700 px-6 py-4 text-white flex items-center justify-between shrink-0">
-                <div class="flex items-center space-x-2.5">
-                    <i class="fa-solid fa-shield-halved text-amber-300 text-lg"></i>
-                    <h3 class="font-heading font-bold text-base">Konfirmasi Reservasi</h3>
-                </div>
-                <button type="button" id="closeConfirmModalBtn" class="text-white/80 hover:text-white p-1">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
-                <div id="confirmSummaryContent" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm">
-                </div>
-
-                <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 leading-relaxed space-y-1">
-                    <p class="font-bold text-amber-900 flex items-center space-x-1.5">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-600"></i>
-                        <span>Persetujuan DP 50% &amp; Komitmen No-Cancel</span>
-                    </p>
-                    <p>
-                        Reservasi yang sudah dikonfirmasi <strong>tidak dapat dibatalkan</strong> dan wajib disertai <strong>DP minimal 50%</strong> (Rp 20.000/orang). Pemilihan menu dilakukan melalui WhatsApp Admin.
-                    </p>
-                </div>
-
-                <label class="flex items-start space-x-3 p-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 cursor-pointer select-none">
-                    <input type="checkbox" id="confirmFixCheckbox" class="mt-0.5 w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300 cursor-pointer">
-                    <span class="text-xs font-semibold text-slate-700 leading-snug">
-                        Saya menyatakan jadwal ini sudah fix, menyetujui ketentuan tidak dapat dibatalkan (no-cancel), serta wajib DP minimal 50%.
-                    </span>
-                </label>
-
-                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                    <button type="button" id="cancelConfirmBtn" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition sm:w-1/3">
-                        Kembali
-                    </button>
-                    <button type="button" id="finalSubmitBookingBtn" disabled
-                        class="py-3 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/20 transition sm:w-2/3 flex items-center justify-center space-x-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i>
-                        <span>Simpan &amp; Lanjut WhatsApp</span>
-                    </button>
-                </div>
-            </div>
-        </div>
+  <section id="aturan" class="panel hid">
+    <h2>Informasi Reservasi</h2><p class="sub">Biar nyaman untuk semua tamu.</p>
+    <div class="rules">
+      <div class="rule"><i>01</i><b>DP minimal 50%</b><p>Estimasi Rp 20.000 per orang. Contoh 4 orang = minimal Rp 80.000.</p></div>
+      <div class="rule"><i>02</i><b>Fix booking, no-cancel</b><p>Setelah dikonfirmasi admin, reservasi tidak dapat dibatalkan.</p></div>
+      <div class="rule"><i>03</i><b>Menu via WhatsApp</b><p>Daftar menu dikirim admin ke WhatsApp setelah reservasi masuk.</p></div>
     </div>
+  </section>
+</div>
+</div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 4: LOGIN PIN ADMIN (TANPA PETUNJUK PIN, LOCKOUT 5 MENIT)        -->
-    <!-- ===================================================================== -->
-    <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-slate-200">
-            <div class="bg-slate-900 px-6 py-4 text-white flex items-center justify-between">
-                <h3 class="font-heading font-bold text-base flex items-center space-x-2">
-                    <i class="fa-solid fa-lock text-blue-400 text-sm"></i>
-                    <span>Akses Admin</span>
-                </h3>
-                <button type="button" id="closePinModalBtn" class="text-white/70 hover:text-white">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form id="adminPinForm" class="p-6 space-y-4">
-                <div>
-                    <label for="adminPinInput" class="block text-xs font-bold text-slate-700 uppercase mb-1.5">PIN Admin</label>
-                    <input type="password" id="adminPinInput" autocomplete="off" required
-                        class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600 outline-none text-center font-heading font-bold text-lg tracking-widest">
-                    <p id="pinLockoutMessage" class="hidden text-xs font-semibold text-rose-600 mt-2 text-center"></p>
-                </div>
-                <button type="submit" id="adminPinSubmitBtn" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:bg-slate-300 text-white font-bold text-sm transition shadow-md">
-                    Masuk
-                </button>
-            </form>
-        </div>
-    </div>
+<div id="adminView" class="hid"><div class="wrap" style="padding-top:36px">
+  <h2>Dashboard Admin</h2><p class="sub">Hanya terlihat oleh pemilik halaman ini.</p>
+  <div class="av" id="aStats" style="margin-top:0"></div>
+  <div class="tools">
+    <select id="aFilter"></select><input id="aSearch" placeholder="Cari nama / WhatsApp">
+    <button class="btn" id="csv">Unduh Excel (.csv)</button><button class="btn ghost" id="backBtn">Keluar Admin</button>
+  </div>
+  <div class="tw"><table><thead><tr><th>Tanggal</th><th>Pemesan</th><th>Tamu</th><th>Area &amp; Unit</th><th>Min. DP</th><th>Status DP</th><th></th></tr></thead><tbody id="aBody"></tbody></table></div>
+  <div class="hint" id="aEmpty"></div>
+</div></div>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 5: TAMBAH BOOKING MANUAL OLEH ADMIN                             -->
-    <!-- ===================================================================== -->
-    <div id="addBookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 max-h-[92vh] flex flex-col">
-            <div class="bg-brand-800 px-6 py-4 text-white flex items-center justify-between shrink-0">
-                <h3 class="font-heading font-bold text-base flex items-center space-x-2">
-                    <i class="fa-solid fa-calendar-plus"></i>
-                    <span>Tambah Reservasi Manual</span>
-                </h3>
-                <button type="button" id="closeAddModalBtn" class="text-white/80 hover:text-white">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form id="addBookingForm" class="p-6 space-y-4 overflow-y-auto">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemesan *</label>
-                        <input type="text" id="addName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp *</label>
-                        <input type="tel" id="addPhone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium">
-                    </div>
-                </div>
+<footer><div class="wrap"><b>Jhonnia Resto</b> · Reservasi Buka Puasa Ramadhan 2027<br>Admin WhatsApp: <b>0822-6927-3541</b><br><a href="#" class="adm" id="adminLink">Admin</a></div></footer>
+<div class="modal" id="pinModal"><div class="mb"><h2 style="font-size:22px">Akses Admin</h2><p class="sub" style="margin-bottom:14px">Masukkan PIN admin.</p><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" style="text-align:center;font-size:20px;letter-spacing:.3em;margin-bottom:12px"><button class="btn" id="pinGo" style="width:100%">Masuk</button><button class="btn ghost" id="pinNo" style="width:100%;margin-top:10px;box-shadow:none">Batal</button></div></div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal *</label>
-                        <select id="addDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-medium bg-white"></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Tamu *</label>
-                        <input type="number" id="addGuests" min="1" max="80" value="4" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Status DP</label>
-                        <select id="addDpStatus" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold bg-white">
-                            <option value="Belum DP">Belum DP</option>
-                            <option value="DP Lunas">DP Lunas</option>
-                        </select>
-                    </div>
-                </div>
+<div class="modal" id="okModal"><div class="mb">
+  <div class="ok">✓</div><h2 style="font-size:24px">Reservasi Tercatat!</h2>
+  <p class="sub" id="okText" style="margin-bottom:18px"></p>
+  <a class="btn" id="waGo" target="_blank" rel="noopener" style="width:100%">Lanjut ke WhatsApp Admin</a>
+  <button class="btn ghost" id="okClose" style="width:100%;margin-top:10px;box-shadow:none">Tutup</button>
+</div></div>
+<div class="modal" id="delModal"><div class="mb"><h2 style="font-size:22px">Hapus reservasi?</h2><p class="sub" id="delText"></p>
+  <button class="btn" id="delYes" style="width:100%;background:var(--bad)">Ya, Hapus</button><button class="btn ghost" id="delNo" style="width:100%;margin-top:10px;box-shadow:none">Batal</button></div></div>
+<div id="toast"></div>
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Alokasi Area &amp; Unit *</label>
-                    <select id="addSeatOption" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium bg-white"></select>
-                </div>
+<script>
+(function(){
+const WA="6282269273541",DPP=20000,T1=23,SPT=4;
+const AREAS={
+ l1:{n:"Meja Lantai 1",d:"23 meja · 92 kursi. Posisi meja diatur tim kami saat hari-H."},
+ room:{n:"Room Karaoke",d:"Pilih room karaoke yang masih kosong.",u:[["rk1","Room 1 VIP",12],["rk2","Room 2",10],["rk3","Room 3",10],["rk4","Room 4",8],["rk5","Room 5",8],["rk6","Room 6",6]]},
+ sofa:{n:"Sofa Lantai 2",d:"Pilih sofa di lantai 2.",u:[["sf1","Sofa 1",6],["sf2","Sofa 2",6],["sf3","Sofa 3",6],["sf4","Sofa 4",6]]},
+ depan:{n:"Depan Room",d:"Pilih area di depan room.",u:[["dr2","Depan Room 2",6],["dr4","Depan Room 4",6],["dr5","Depan Room 5",6],["dr6","Depan Room 6",6]]}
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rp=n=>"Rp "+(Number(n)||0).toLocaleString("id-ID");
+const unitName={};Object.values(AREAS).forEach(a=>(a.u||[]).forEach(u=>unitName[u[0]]=u));
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),3000)}
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
-                    <input type="text" id="addNotes" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-                </div>
+// Tanggal Ramadhan 2027
+const DATES=[];{const dn=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],mn=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+for(let i=0;i<30;i++){const d=new Date(2027,1,8+i);const iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");DATES.push({iso,label:`${dn[d.getDay()]}, ${d.getDate()} ${mn[d.getMonth()]} 2027 (${i+1} Ramadhan)`})}}
+const dl=iso=>(DATES.find(d=>d.iso===iso)||{label:iso}).label;
 
-                <div class="flex justify-end gap-2.5 pt-2">
-                    <button type="button" id="cancelAddBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm shadow-md">Simpan Booking</button>
-                </div>
-            </form>
-        </div>
-    </div>
+// ===== Data layer: db bersama (jika tersedia) + cadangan lokal =====
+let db=null,isAdmin=false,adminSub=null,S={},B=[],LS="jhonnia27";
+function loadLocal(){try{B=JSON.parse(localStorage.getItem(LS)||"[]")||[]}catch(e){B=[]}rebuildS()}
+function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(B))}catch(e){}}
+function rebuildS(){S={};B.forEach(b=>{const s=S[b.date]=S[b.date]||{tables:0,units:[]};s.tables+=b.tables||0;s.units=s.units.concat(b.units||[])})}
+function slotOf(iso){const s=S[iso]||{};return{tables:s.tables||0,units:new Set(s.units||[])}}
+function avail(iso){const s=slotOf(iso);return{ft:Math.max(0,T1-s.tables),used:s.units}}
+async function pushSlot(iso){ // hitung ulang dari semua booking tanggal itu (admin) atau tambah (pelanggan)
+ const s=S[iso]||{tables:0,units:[]};await db.doc("slots/"+iso).set({tables:s.tables,units:s.units})}
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 6: EDIT RESERVASI (ADMIN)                                       -->
-    <!-- ===================================================================== -->
-    <div id="editBookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 max-h-[92vh] flex flex-col">
-            <div class="bg-brand-800 px-6 py-4 text-white flex items-center justify-between shrink-0">
-                <h3 class="font-heading font-bold text-base flex items-center space-x-2">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>Edit Data Reservasi</span>
-                </h3>
-                <button type="button" id="closeEditModalBtn" class="text-white/80 hover:text-white">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form id="editBookingForm" class="p-6 space-y-4 overflow-y-auto">
-                <input type="hidden" id="editBookingId">
+// ===== Form =====
+const f={area:"l1",units:new Set()};
+function guests(){return Math.max(1,parseInt($("guests").value,10)||1)}
+function capSel(){let c=0;f.units.forEach(id=>c+=unitName[id][2]);return c}
+function renderAreas(){
+ $("areas").innerHTML=Object.entries(AREAS).map(([k,a])=>`<button type="button" class="area ${f.area===k?"on":""}" data-k="${k}"><b>${a.n}</b><small>${a.d}</small><span class="tag">${a.u?"Anda pilih unitnya":"Diatur otomatis"}</span></button>`).join("");
+ renderDetail();renderSummary();
+}
+function renderDetail(){
+ const a=AREAS[f.area],iso=$("date").value,av=avail(iso),g=guests(),el=$("areaDetail");
+ if(!a.u){const need=Math.ceil(g/SPT);
+  el.innerHTML=need<=av.ft?`<div class="note">✓ Anda butuh <b>${need} meja</b> (${need*SPT} kursi). Sisa kuota tanggal ini: ${av.ft} meja. Penempatan meja tidak bisa dipilih, tim kami yang mengatur saat hari-H.</div>`:`<div class="note warn">Kuota Lantai 1 tidak cukup untuk ${g} tamu (sisa ${av.ft} meja / ${av.ft*SPT} kursi). Pilih area lain atau tanggal lain.</div>`;return}
+ [...f.units].forEach(id=>{if(av.used.has(id))f.units.delete(id)});
+ const c=capSel();
+ el.innerHTML=`<div class="units">${a.u.map(u=>{const taken=av.used.has(u[0]);return`<button type="button" class="unit ${f.units.has(u[0])?"on":""}" data-u="${u[0]}" ${taken?"disabled":""}><b>${u[1]}</b><small>${taken?"Sudah dipesan":"Maks "+u[2]+" orang"}</small></button>`}).join("")}</div>
+ <div class="note ${c&&c<g?"warn":""}">${!f.units.size?"Ketuk satu atau lebih unit di atas untuk memilih tempat.":c>=g?`✓ Terpilih: ${[...f.units].map(i=>unitName[i][1]).join(" + ")} (kapasitas ${c} orang, cukup untuk ${g} tamu).`:`Kapasitas terpilih ${c} orang, belum cukup untuk ${g} tamu. Tambah unit lagi.`}</div>`;
+}
+function renderSummary(){
+ const g=guests(),a=AREAS[f.area];
+ const place=a.u?(f.units.size?[...f.units].map(i=>unitName[i][1]).join(", "):"Belum dipilih"):`${Math.ceil(g/SPT)} meja (otomatis)`;
+ $("summary").innerHTML=[["Tanggal",dl($("date").value)],["Tamu",g+" orang"],["Area",a.n],["Tempat",place]].map(r=>`<div class="li"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("");
+ $("dpv").textContent=rp(g*DPP);
+}
+function refreshForm(){renderDetail();renderSummary()}
+$("areas").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;f.area=b.dataset.k;f.units=new Set();renderAreas()});
+$("areaDetail").addEventListener("click",e=>{const b=e.target.closest("[data-u]");if(!b||b.disabled)return;const id=b.dataset.u;f.units.has(id)?f.units.delete(id):f.units.add(id);refreshForm()});
+$("date").addEventListener("change",refreshForm);$("guests").addEventListener("input",refreshForm);
+$("minus").onclick=()=>{$("guests").value=Math.max(1,guests()-1);refreshForm()};
+$("plus").onclick=()=>{$("guests").value=Math.min(92,guests()+1);refreshForm()};
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Nama Pemesan</label>
-                        <input type="text" id="editName" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">No. WhatsApp</label>
-                        <input type="tel" id="editPhone" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium">
-                    </div>
-                </div>
+$("submit").addEventListener("click",async()=>{
+ const name=$("name").value.trim(),phone=$("phone").value.replace(/\D/g,""),iso=$("date").value,g=guests(),a=AREAS[f.area];
+ if(name.length<2){toast("Isi nama pemesan dulu ya");$("name").focus();return}
+ if(phone.length<9){toast("Nomor WhatsApp belum benar");$("phone").focus();return}
+ const av=avail(iso);let tables=0,units=[];
+ if(!a.u){tables=Math.ceil(g/SPT);if(tables>av.ft){toast("Kuota Lantai 1 tidak cukup, pilih area/tanggal lain");return}}
+ else{units=[...f.units];if(!units.length){toast("Pilih minimal satu unit "+a.n);return}if(capSel()<g){toast("Kapasitas unit belum cukup untuk "+g+" tamu");return}if(units.some(u=>av.used.has(u))){toast("Unit baru saja dipesan orang lain");refreshForm();return}}
+ if(!$("agree").checked){toast("Centang persetujuan ketentuan dulu");return}
+ const wd=phone.startsWith("0")?"62"+phone.slice(1):phone.startsWith("8")?"62"+phone:phone;
+ const rec={id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),date:iso,name,phone:wd,guests:g,area:a.n,units,tables,place:a.u?units.map(i=>unitName[i][1]).join(", "):`${tables} meja Lantai 1 (otomatis)`,notes:$("notes").value.trim(),dp:false,minDp:g*DPP,ts:Date.now()};
+ $("submit").disabled=true;
+ try{
+  const s=S[iso]=S[iso]||{tables:0,units:[]};s.tables+=tables;s.units=s.units.concat(units);
+  B.push(rec);saveLocal();
+  if(db){await db.doc("bookings/"+rec.id).set(rec);await pushSlot(iso)}
+ }catch(err){toast("Tersimpan di perangkat ini. Lanjutkan ke WhatsApp admin.")}
+ const msg=`Halo Admin Jhonnia Resto, saya ingin reservasi buka puasa:\n\n*Nama:* ${name}\n*Tanggal:* ${dl(iso)}\n*Jumlah tamu:* ${g} orang\n*Area:* ${a.n}\n*Tempat:* ${rec.place}\n*Min. DP 50%:* ${rp(rec.minDp)}\n*Catatan:* ${rec.notes||"-"}\n\nMohon kirim daftar menu dan info pembayaran DP. Saya paham reservasi bersifat no-cancel. Terima kasih.`;
+ $("waGo").href="https://wa.me/"+WA+"?text="+encodeURIComponent(msg);
+ $("okText").textContent=`${name}, reservasi ${g} orang di ${a.n} pada ${dl(iso)} sudah tercatat. Satu langkah lagi: pilih menu dan DP lewat WhatsApp.`;
+ $("okModal").classList.add("on");$("submit").disabled=false;
+ f.units=new Set();$("agree").checked=false;renderAreas();renderAvail();renderAdmin();
+});
+$("okClose").onclick=()=>$("okModal").classList.remove("on");
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
-                        <select id="editDate" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-medium bg-white"></select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Jumlah Tamu</label>
-                        <input type="number" id="editGuests" min="1" max="80" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Status DP</label>
-                        <select id="editDpStatus" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold bg-white">
-                            <option value="Belum DP">Belum DP</option>
-                            <option value="DP Lunas">DP Lunas</option>
-                        </select>
-                    </div>
-                </div>
+// ===== Ketersediaan =====
+function renderAvail(){
+ const iso=$("cdate").value,av=avail(iso);
+ const cnt=k=>AREAS[k].u.filter(u=>!av.used.has(u[0])).length;
+ $("avGrid").innerHTML=[["Meja Lantai 1",av.ft+" meja"],["Room Karaoke",cnt("room")+" / 6"],["Sofa Lantai 2",cnt("sofa")+" / 4"],["Depan Room",cnt("depan")+" / 4"]].map(r=>`<div class="cell"><small style="color:var(--mut);font-weight:600">${r[0]}</small><br><b>${r[1]}</b><br><small style="color:var(--mut)">tersedia</small></div>`).join("");
+ $("f1bar").style.width=(av.ft/T1*100)+"%";$("f1txt").textContent=`${av.ft} dari ${T1} meja tersedia (${av.ft*SPT} dari 92 kursi)`;
+ refreshForm();
+}
+$("cdate").addEventListener("change",renderAvail);
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Alokasi Area &amp; Unit</label>
-                    <select id="editSeatOption" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-medium bg-white"></select>
-                </div>
+// ===== Admin (hanya pemilik) =====
+let pendDel=null;
+function filtered(){const fd=$("aFilter").value,q=$("aSearch").value.toLowerCase();return B.filter(b=>(fd==="ALL"||b.date===fd)&&(!q||(b.name+b.phone).toLowerCase().includes(q))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.ts-b.ts)}
+function renderAdmin(){
+ if(!isAdmin)return;const l=filtered();
+ const tg=l.reduce((s,b)=>s+b.guests,0),paid=l.filter(b=>b.dp).length,dpT=l.reduce((s,b)=>s+b.minDp,0);
+ $("aStats").innerHTML=[["Reservasi",l.length],["Total tamu",tg],["DP lunas",paid+" / "+l.length],["Estimasi DP",rp(dpT)]].map(r=>`<div class="cell"><small style="color:var(--mut);font-weight:600">${r[0]}</small><br><b>${r[1]}</b></div>`).join("");
+ $("aEmpty").textContent=l.length?"":"Belum ada reservasi.";
+ $("aBody").innerHTML=l.map(b=>`<tr><td><b>${esc(b.date.split("-").reverse().join("/"))}</b></td><td>${esc(b.name)}<br><small style="color:var(--mut)">+${esc(b.phone)}</small>${b.notes?`<br><small>Catatan: ${esc(b.notes)}</small>`:""}</td><td>${b.guests}</td><td>${esc(b.area)}<br><small style="color:var(--mut)">${esc(b.place)}</small></td><td>${rp(b.minDp)}</td><td><button class="ib" data-t="${esc(b.id)}"><span class="pill ${b.dp?"y":"n"}">${b.dp?"DP Lunas":"Belum DP"}</span></button></td><td style="white-space:nowrap"><a class="ib" target="_blank" rel="noopener" href="https://wa.me/${esc(b.phone)}?text=${encodeURIComponent("Halo Kak "+b.name+", kami Admin Jhonnia Resto mengonfirmasi reservasi buka puasa "+dl(b.date)+" untuk "+b.guests+" orang. Min. DP 50% "+rp(b.minDp)+".")}">WA</a> <button class="ib d" data-d="${esc(b.id)}">Hapus</button></td></tr>`).join("");
+}
+$("aBody").addEventListener("click",async e=>{
+ if(!isAdmin)return;const t=e.target.closest("[data-t]"),d=e.target.closest("[data-d]");
+ if(t){const b=B.find(x=>x.id===t.dataset.t);if(!b)return;b.dp=!b.dp;saveLocal();if(db)try{await db.doc("bookings/"+b.id).update({dp:b.dp})}catch(x){toast("Gagal menyinkronkan")}renderAdmin()}
+ if(d){const b=B.find(x=>x.id===d.dataset.d);if(!b)return;pendDel=b;$("delText").textContent=`Reservasi ${b.name} (${b.guests} orang, ${b.place}) akan dihapus dan tempatnya tersedia kembali.`;$("delModal").classList.add("on")}
+});
+$("delNo").onclick=()=>{pendDel=null;$("delModal").classList.remove("on")};
+$("delYes").onclick=async()=>{
+ if(!pendDel||!isAdmin)return;const b=pendDel;pendDel=null;$("delModal").classList.remove("on");
+ B=B.filter(x=>x.id!==b.id);saveLocal();
+ const iso=b.date,rest=B.filter(x=>x.date===iso);S[iso]={tables:rest.reduce((s,x)=>s+(x.tables||0),0),units:rest.flatMap(x=>x.units||[])};
+ if(db)try{await db.doc("bookings/"+b.id).delete();await pushSlot(iso)}catch(x){toast("Gagal menyinkronkan")}
+ renderAdmin();renderAvail();toast("Reservasi dihapus")};
+$("aFilter").addEventListener("change",renderAdmin);$("aSearch").addEventListener("input",renderAdmin);
+$("csv").onclick=async()=>{
+ const l=filtered();if(!l.length){toast("Belum ada data untuk diunduh");return}
+ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ const rows=[["No","Tanggal","Nama","WhatsApp","Tamu","Area","Tempat","Min DP","Status DP","Catatan"]].concat(l.map((b,i)=>[i+1,b.date,b.name,"+"+b.phone,b.guests,b.area,b.place,b.minDp,b.dp?"DP Lunas":"Belum DP",b.notes||"-"]));
+ const data="\ufeff"+rows.map(r=>r.map(q).join(",")).join("\n");
+ try{const u=URL.createObjectURL(new Blob([data],{type:"text/csv;charset=utf-8"})),l=document.createElement("a");l.href=u;l.download="Reservasi_Jhonnia_Resto_Ramadhan_2027.csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}catch(e){toast("Unduhan gagal")}};
+function show(admin){$("publicView").classList.toggle("hid",admin);$("adminView").classList.toggle("hid",!admin);window.scrollTo(0,0);if(admin)renderAdmin()}
+$("backBtn").onclick=()=>{isAdmin=false;show(false)};
+const PINH="1ca028f07214879e7a13ac5fddab2db2f66149572a62e814e97e7ad4ba286f4c";let fails=0,lock=0;
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("adminLink").onclick=e=>{e.preventDefault();if(isAdmin){show(true);return}$("pin").value="";$("pinModal").classList.add("on");setTimeout(()=>$("pin").focus(),60)};
+$("pinNo").onclick=()=>$("pinModal").classList.remove("on");
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("pinGo").click()});
+$("pinGo").onclick=async()=>{
+ if(Date.now()<lock){toast("Terlalu banyak percobaan. Coba lagi sebentar.");return}
+ let h="";try{h=await sha($("pin").value.trim())}catch(e){toast("Browser tidak mendukung verifikasi PIN");return}
+ if(h===PINH){isAdmin=true;fails=0;$("pinModal").classList.remove("on");startAdminSync();show(true)}
+ else{fails++;$("pin").value="";if(fails>=5){lock=Date.now()+30000;fails=0}toast("PIN salah")}};
+function startAdminSync(){if(!db||adminSub)return;adminSub=db.collection("bookings").onSnapshot(s=>{B=s.docs.map(d=>d.data()).filter(Boolean);saveLocal();renderAdmin()},()=>{adminSub=null})}
+function tab(k){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("hid",p.id!==k));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===k));if(k==="cek")renderAvail()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;tab(b.dataset.tab);$("tabs").scrollIntoView({behavior:"smooth",block:"start"})});
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan</label>
-                    <input type="text" id="editNotes" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-                </div>
+// ===== Init =====
+const opts=DATES.map(d=>`<option value="${d.iso}">${esc(d.label)}</option>`).join("");
+$("date").innerHTML=opts;$("cdate").innerHTML=opts;$("aFilter").innerHTML='<option value="ALL">Semua tanggal</option>'+opts;
+loadLocal();renderAreas();renderAvail();
 
-                <div class="flex justify-end gap-2.5 pt-2">
-                    <button type="button" id="cancelEditBtn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs sm:text-sm shadow-md">Simpan Perubahan</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 7: KONFIRMASI HAPUS RESERVASI (ADMIN)                           -->
-    <!-- ===================================================================== -->
-    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full p-6 text-center space-y-4 border border-slate-200">
-            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl">
-                <i class="fa-solid fa-trash-can"></i>
-            </div>
-            <div class="space-y-1">
-                <h3 class="font-heading font-bold text-lg text-slate-900">Hapus Reservasi?</h3>
-                <p id="deleteTargetDesc" class="text-xs text-slate-600">
-                    Unit tempat akan otomatis terbuka kembali untuk pelanggan lain.
-                </p>
-            </div>
-            <div class="flex gap-2.5">
-                <button type="button" id="cancelDeleteBtn" class="w-1/2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
-                <button type="button" id="confirmDeleteActionBtn" class="w-1/2 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md">Ya, Hapus</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- MODAL 8: UBAH PIN ADMIN                                               -->
-    <!-- ===================================================================== -->
-    <div id="adminSettingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl shadow-2xl max-w-sm w-full overflow-hidden border border-blue-100">
-            <div class="bg-gradient-to-r from-brand-900 to-brand-700 px-6 py-4 text-white flex items-center justify-between">
-                <h3 class="font-heading font-bold text-base flex items-center space-x-2">
-                    <i class="fa-solid fa-key text-blue-200"></i>
-                    <span>Ubah PIN Admin</span>
-                </h3>
-                <button type="button" id="closeSettingsModalBtn" class="text-white/80 hover:text-white">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form id="changePinForm" class="p-6 space-y-3.5 text-sm">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">PIN Baru (Minimal 4 Karakter)</label>
-                    <input type="password" id="newAdminPinInput" minlength="4" maxlength="16" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600 outline-none text-sm font-bold tracking-widest">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">Konfirmasi PIN Baru</label>
-                    <input type="password" id="confirmNewAdminPinInput" minlength="4" maxlength="16" required
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-brand-600 outline-none text-sm font-bold tracking-widest">
-                </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold text-xs shadow-sm transition">
-                    Simpan PIN Baru
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- LOGIKA APLIKASI & SINKRONISASI REAL-TIME FIRESTORE / LOCALSTORAGE     -->
-    <!-- ===================================================================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, updateDoc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const MANUAL_FIREBASE_CONFIG = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'jhonnia-resto-ramadhan-2027';
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : MANUAL_FIREBASE_CONFIG;
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        let isCloudConnected = false;
-        let allBookings = [];
-        let isAdminLoggedIn = false;
-        let pendingBookingPayload = null;
-
-        // PIN Admin awal: 0017 (diverifikasi melalui SHA-256)
-        const DEFAULT_PIN_SEED = "0017";
-        let activePinHash = null;
-        let failedPinAttempts = 0;
-        let lockoutUntilTimestamp = 0;
-
-        const ADMIN_WHATSAPP = "6282269273541";
-        const MIN_DP_PER_PERSON = 20000;
-        const LOCAL_STORAGE_KEY = "jhonnia_resto_ramadhan_2027_bookings";
-        const LOCAL_HASH_KEY = "jhonnia_resto_ramadhan_2027_sec";
-
-        async function sha256Hex(text) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(text);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function formatRupiah(amount) {
-            return 'Rp ' + (Number(amount) || 0).toLocaleString('id-ID');
-        }
-
-        function updateConnectionBadge(connected, labelText) {
-            isCloudConnected = connected;
-            const badge = document.getElementById('connectionStatus');
-            if (connected) {
-                badge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 shrink-0";
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span> ${labelText || 'Live Terhubung'}`;
-            } else {
-                badge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0";
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 mr-1.5"></span> ${labelText || 'Siap Offline/Lokal'}`;
-            }
-        }
-
-        // --- MASTER DATA 4 AREA SESUAI SPESIFIKASI ---
-        // 1. Meja Lantai 1 (10 meja, 4 guests/table)
-        const FLOOR1_TABLES = Array.from({ length: 10 }, (_, idx) => ({
-            id: `lt1_meja_${idx + 1}`,
-            name: `Meja ${idx + 1} (Lt. 1)`,
-            shortName: `Meja ${idx + 1}`,
-            category: 'Meja Lantai 1',
-            capacity: 4
-        }));
-
-        // 2. Sofa Lantai 2 (4 unit, hingga 6 guests/unit)
-        const FLOOR2_SOFAS = Array.from({ length: 4 }, (_, idx) => ({
-            id: `lt2_sofa_${idx + 1}`,
-            name: `Sofa ${idx + 1} (Lt. 2)`,
-            shortName: `Sofa ${idx + 1}`,
-            category: 'Sofa Lantai 2',
-            capacity: 6
-        }));
-
-        // 3. Area Depan Room (4 meja, 4 guests/table)
-        const FRONT_ROOM_TABLES = Array.from({ length: 4 }, (_, idx) => ({
-            id: `depan_room_${idx + 1}`,
-            name: `Meja Depan Room ${idx + 1}`,
-            shortName: `Meja DR ${idx + 1}`,
-            category: 'Area Depan Room',
-            capacity: 4
-        }));
-
-        // 4. Private Room (6 room, 8-10 guests/room)
-        const PRIVATE_ROOMS = Array.from({ length: 6 }, (_, idx) => ({
-            id: `private_room_${idx + 1}`,
-            name: `Private Room ${idx + 1}`,
-            shortName: `Room ${idx + 1}`,
-            category: 'Private Room',
-            capacity: 10
-        }));
-
-        // --- KALENDER RAMADHAN 2027 (8 FEBRUARI 2027 – 9 MARET 2027) ---
-        function generateRamadhan2027Dates() {
-            const dates = [];
-            const start = new Date(2027, 1, 8); // 8 Februari 2027
-            const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-            const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-
-            for (let i = 0; i < 30; i++) {
-                const d = new Date(start);
-                d.setDate(start.getDate() + i);
-                const yyyy = d.getFullYear();
-                const mm = String(d.getMonth() + 1).padStart(2, '0');
-                const dd = String(d.getDate()).padStart(2, '0');
-                const iso = `${yyyy}-${mm}-${dd}`;
-                const dayName = dayNames[d.getDay()];
-                const monthName = monthNames[d.getMonth()];
-                const ramadhanDay = i + 1;
-
-                dates.push({
-                    iso,
-                    ramadhanDay,
-                    label: `${dayName}, ${d.getDate()} ${monthName} ${yyyy} (${ramadhanDay} Ramadhan)`,
-                    shortLabel: `${d.getDate()} ${monthName.slice(0, 3)} 2027 (${ramadhanDay} Ramadhan)`
-                });
-            }
-            return dates;
-        }
-
-        const RAMADHAN_DATES = generateRamadhan2027Dates();
-
-        function getDateInfoByIso(iso) {
-            return RAMADHAN_DATES.find(d => d.iso === iso) || { iso, ramadhanDay: '-', label: iso, shortLabel: iso };
-        }
-
-        function getDateLabelByIso(iso) {
-            return getDateInfoByIso(iso).label;
-        }
-
-        // --- ALOKASI OTOMATIS & PENGGABUNGAN UNIT ---
-        function getBookedUnitIdsForDate(dateIso, excludeBookingId = null) {
-            const bookedSet = new Set();
-            allBookings.forEach(b => {
-                if (b.id !== excludeBookingId && b.date === dateIso && Array.isArray(b.unitIds)) {
-                    b.unitIds.forEach(uid => bookedSet.add(uid));
-                }
-            });
-            return bookedSet;
-        }
-
-        function buildAllocationOptionsForDate(dateIso, guests, excludeBookingId = null) {
-            const bookedSet = getBookedUnitIdsForDate(dateIso, excludeBookingId);
-            const pax = Math.max(1, parseInt(guests, 10) || 1);
-            const allocations = [];
-
-            // Cek masing-masing area dengan penggabungan unit otomatis jika rombongan besar
-            const areas = [
-                { key: 'Meja Lantai 1', units: FLOOR1_TABLES, capPerUnit: 4, icon: 'fa-chair' },
-                { key: 'Sofa Lantai 2', units: FLOOR2_SOFAS, capPerUnit: 6, icon: 'fa-couch' },
-                { key: 'Area Depan Room', units: FRONT_ROOM_TABLES, capPerUnit: 4, icon: 'fa-utensils' },
-                { key: 'Private Room', units: PRIVATE_ROOMS, capPerUnit: 10, icon: 'fa-door-open' }
-            ];
-
-            areas.forEach(area => {
-                const freeUnits = area.units.filter(u => !bookedSet.has(u.id));
-                const needed = Math.ceil(pax / area.capPerUnit);
-                if (freeUnits.length >= needed) {
-                    const selectedUnits = freeUnits.slice(0, needed);
-                    const unitLabels = selectedUnits.map(u => u.shortName).join(' + ');
-                    const totalCap = needed * area.capPerUnit;
-                    allocations.push({
-                        areaKey: area.key,
-                        category: area.key,
-                        icon: area.icon,
-                        unitsNeeded: needed,
-                        unitIds: selectedUnits.map(u => u.id),
-                        unitLabels: needed > 1 ? `${area.key} (${unitLabels})` : `${selectedUnits[0].name}`,
-                        title: needed > 1 ? `Gabungan ${needed} Unit: ${unitLabels}` : selectedUnits[0].name,
-                        subtitle: `${area.key} • Kapasitas hingga ${totalCap} pax`
-                    });
-                }
-            });
-
-            // Jika rombongan sangat besar melebihi kapasitas satu area tunggal, gabungkan lintas area
-            if (allocations.length === 0) {
-                const allFreeUnits = [
-                    ...PRIVATE_ROOMS.filter(u => !bookedSet.has(u.id)),
-                    ...FLOOR2_SOFAS.filter(u => !bookedSet.has(u.id)),
-                    ...FLOOR1_TABLES.filter(u => !bookedSet.has(u.id)),
-                    ...FRONT_ROOM_TABLES.filter(u => !bookedSet.has(u.id))
-                ];
-                let accCap = 0;
-                const combined = [];
-                for (const u of allFreeUnits) {
-                    combined.push(u);
-                    accCap += u.capacity;
-                    if (accCap >= pax) break;
-                }
-                if (accCap >= pax && combined.length > 0) {
-                    const labels = combined.map(u => u.shortName).join(' + ');
-                    allocations.push({
-                        areaKey: 'AUTO_MULTI',
-                        category: 'Gabungan Multi-Area',
-                        icon: 'fa-layer-group',
-                        unitsNeeded: combined.length,
-                        unitIds: combined.map(u => u.id),
-                        unitLabels: `Gabungan (${labels})`,
-                        title: `Gabungan ${combined.length} Unit: ${labels}`,
-                        subtitle: `Alokasi rombongan besar • Total kapasitas ${accCap} pax`
-                    });
-                }
-            }
-
-            return allocations;
-        }
-
-        function resolveCustomerAllocation(dateIso, guests, preferredArea) {
-            const pax = Math.max(1, parseInt(guests, 10) || 1);
-            const allOptions = buildAllocationOptionsForDate(dateIso, pax);
-
-            if (preferredArea !== 'AUTO') {
-                const matched = allOptions.find(o => o.areaKey === preferredArea);
-                return matched || null;
-            }
-
-            // Rekomendasi otomatis terbaik sesuai jumlah tamu
-            if (pax >= 7 && pax <= 10) {
-                const roomOpt = allOptions.find(o => o.areaKey === 'Private Room');
-                if (roomOpt) return roomOpt;
-            }
-            if (pax >= 5 && pax <= 6) {
-                const sofaOpt = allOptions.find(o => o.areaKey === 'Sofa Lantai 2');
-                if (sofaOpt) return sofaOpt;
-            }
-            if (pax <= 4) {
-                const lt1Opt = allOptions.find(o => o.areaKey === 'Meja Lantai 1');
-                if (lt1Opt) return lt1Opt;
-            }
-
-            // Untuk rombongan besar (> 10 pax), utamakan Private Room gabungan lalu area lain
-            const roomMulti = allOptions.find(o => o.areaKey === 'Private Room');
-            if (roomMulti) return roomMulti;
-
-            return allOptions[0] || null;
-        }
-
-        // --- UTILITAS UI & TOAST ---
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toastContainer');
-            const colors = {
-                success: 'bg-emerald-600 text-white border-emerald-700',
-                error: 'bg-rose-600 text-white border-rose-700',
-                info: 'bg-brand-800 text-white border-brand-900',
-                warning: 'bg-amber-600 text-white bord
+(async()=>{
+ try{db=(typeof claude!=="undefined")?await claude.use("db"):null}catch(e){db=null}
+ if(!db)return;
+ db.collection("slots").onSnapshot(s=>{const m={};s.docs.forEach(d=>{const x=d.data()||{};m[d.id]={tables:x.tables||0,units:x.units||[]}});S=m;renderAvail();renderAdmin()},()=>{});
+ if(isAdmin)startAdminSync();
+})();
+})();
+</script>
+</body>
+</html>
